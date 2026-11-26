@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Link Gateway</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: #111115;
+            border: 1px solid #00f3ff44;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.12);
+            border-radius: 16px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+        h2 { color: #00f3ff; margin-bottom: 10px; font-size: 1.45rem; }
+        p { color: #a0a0b0; font-size: 0.92rem; margin-bottom: 20px; line-height: 1.5; }
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #2a2a35;
+            background: #09090c;
+            color: #fff;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            outline: none;
+        }
+        input:focus { border-color: #00f3ff; }
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00f3ff, #0088ff);
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:disabled {
+            background: #252530;
+            color: #777;
+            cursor: not-allowed;
+        }
+        .result-box {
+            margin-top: 18px;
+            display: none;
+            background: #09090c;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px dashed #00f3ff66;
+        }
+        .copy-btn {
+            margin-top: 10px;
+            background: #1f1f29;
+            color: #00f3ff;
+            border: 1px solid #00f3ff55;
+        }
+        .timer-circle {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00f3ff;
+            margin: 15px 0;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. GENERATOR VIEW (Ouo link ko Domain link banane ke liye) -->
+    <div class="card" id="generatorView">
+        <h2>🔗 Domain Link Generator</h2>
+        <p>Apna Ouo.io link paste karein aur apne domain ka protected link banayein.</p>
+        <input type="url" id="targetUrl" placeholder="https://ouo.io/..." required>
+        <button onclick="generateLink()">Convert to My Domain Link</button>
+
+        <div class="result-box" id="resultBox">
+            <input type="text" id="generatedLink" readonly>
+            <button class="copy-btn" onclick="copyLink()">Copy Domain Link</button>
+        </div>
+    </div>
+
+    <!-- 2. USER PORTAL VIEW (Jab user Telegram se click karega) -->
+    <div class="card hidden" id="verifyView">
+        <h2>🛡️ Human Verification</h2>
+        <p>Bot protection active hai. Aapka download link verify ho raha hai, kripya wait karein...</p>
+        <div class="timer-circle" id="countdown">8</div>
+        <button id="continueBtn" disabled onclick="proceedToLink()">Please Wait...</button>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const encodedData = params.get('go');
+        let finalDestination = "";
+
+        if (encodedData) {
+            // User Mode: Portal dikhao
+            document.getElementById('generatorView').classList.add('hidden');
+            document.getElementById('verifyView').classList.remove('hidden');
+
+            try {
+                const reversed = encodedData.split('').reverse().join('');
+                finalDestination = atob(reversed);
+                startTimer();
+            } catch (e) {
+                document.getElementById('verifyView').innerHTML = "<h2>❌ Invalid Link</h2><p>Yeh link galat ya corrupt hai.</p>";
+            }
+        }
+
+        function generateLink() {
+            const urlInput = document.getElementById('targetUrl').value.trim();
+            if (!urlInput || !urlInput.startsWith('http')) {
+                alert("Please valid link daalein (https:// ke saath)");
+                return;
+            }
+
+            // Ouo link ko encode + reverse karke domain link mein badalna
+            const base64 = btoa(urlInput);
+            const obfuscated = base64.split('').reverse().join('');
+            const baseUrl = window.location.origin + window.location.pathname;
+            const customLink = `${baseUrl}?go=${encodeURIComponent(obfuscated)}`;
+
+            document.getElementById('generatedLink').value = customLink;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+
+        function copyLink() {
+            const copyText = document.getElementById('generatedLink');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value);
+            alert("Copied! Ab ise Telegram post mein daal de.");
+        }
+
+        function startTimer() {
+            let timeLeft = 8;
+            const timerEl = document.getElementById('countdown');
+            const btn = document.getElementById('continueBtn');
+
+            const interval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    timerEl.textContent = "✅";
+                    btn.disabled = false;
+                    btn.textContent = "Get Link 👉";
+                }
+            }, 1000);
+        }
+
+        function proceedToLink() {
+            if (finalDestination) {
+                window.location.href = finalDestination;
+            }
+        }
+    </script>
+</body>
+</html>
