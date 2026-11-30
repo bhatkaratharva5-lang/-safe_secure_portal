@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Link Gateway</title>
+    <!-- Real Cloudflare Turnstile Script -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
         * {
             box-sizing: border-box;
@@ -11,7 +13,6 @@
             padding: 0;
             font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
         }
-
         body {
             background-color: #030308;
             color: #ffffff;
@@ -23,8 +24,6 @@
             overflow: hidden;
             position: relative;
         }
-
-        /* Liquid Neon Ambient Background Blobs */
         .liquid-bg {
             position: fixed;
             inset: 0;
@@ -34,56 +33,19 @@
             opacity: 0.75;
             pointer-events: none;
         }
-
         .blob {
             position: absolute;
             border-radius: 50%;
             animation: liquidMove 12s infinite alternate ease-in-out;
         }
-
-        .blob-1 {
-            width: 340px;
-            height: 340px;
-            background: radial-gradient(circle, #00f3ff, #0066ff);
-            top: -8%;
-            left: -8%;
-        }
-
-        .blob-2 {
-            width: 360px;
-            height: 360px;
-            background: radial-gradient(circle, #ff007f, #7a00ff);
-            bottom: -10%;
-            right: -8%;
-            animation-delay: -4s;
-        }
-
-        .blob-3 {
-            width: 260px;
-            height: 260px;
-            background: radial-gradient(circle, #00ffaa, #00b8ff);
-            top: 45%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation-duration: 9s;
-        }
-
+        .blob-1 { width: 340px; height: 340px; background: radial-gradient(circle, #00f3ff, #0066ff); top: -8%; left: -8%; }
+        .blob-2 { width: 360px; height: 360px; background: radial-gradient(circle, #ff007f, #7a00ff); bottom: -10%; right: -8%; animation-delay: -4s; }
+        .blob-3 { width: 260px; height: 260px; background: radial-gradient(circle, #00ffaa, #00b8ff); top: 45%; left: 50%; transform: translate(-50%, -50%); animation-duration: 9s; }
         @keyframes liquidMove {
-            0% {
-                transform: translate(0, 0) scale(1) rotate(0deg);
-                border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
-            }
-            50% {
-                transform: translate(35px, -30px) scale(1.15) rotate(120deg);
-                border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%;
-            }
-            100% {
-                transform: translate(-25px, 25px) scale(0.95) rotate(240deg);
-                border-radius: 38% 62% 52% 48% / 42% 55% 45% 58%;
-            }
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; }
+            50% { transform: translate(35px, -30px) scale(1.15) rotate(120deg); border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%; }
+            100% { transform: translate(-25px, 25px) scale(0.95) rotate(240deg); border-radius: 38% 62% 52% 48% / 42% 55% 45% 58%; }
         }
-
-        /* Rotating Liquid Neon Border Wrapper */
         .neon-wrapper {
             position: relative;
             z-index: 1;
@@ -92,11 +54,8 @@
             padding: 2.5px;
             border-radius: 22px;
             overflow: hidden;
-            box-shadow:
-                0 0 35px rgba(0, 243, 255, 0.25),
-                0 0 65px rgba(255, 0, 127, 0.18);
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.25), 0 0 65px rgba(255, 0, 127, 0.18);
         }
-
         .neon-wrapper::before {
             content: "";
             position: absolute;
@@ -104,25 +63,13 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: conic-gradient(
-                from 0deg,
-                #00f3ff,
-                #ff007f,
-                #7a00ff,
-                #00ffaa,
-                #00f3ff
-            );
+            background: conic-gradient(from 0deg, #00f3ff, #ff007f, #7a00ff, #00ffaa, #00f3ff);
             animation: spinBorder 4.5s linear infinite;
             z-index: -1;
         }
-
-        @keyframes spinBorder {
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Frosted Glass Card */
+        @keyframes spinBorder { 100% { transform: rotate(360deg); } }
         .card {
-            background: rgba(10, 10, 18, 0.86);
+            background: rgba(10, 10, 18, 0.88);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border-radius: 20px;
@@ -130,7 +77,6 @@
             width: 100%;
             text-align: center;
         }
-
         .badge {
             display: inline-block;
             padding: 5px 14px;
@@ -144,7 +90,6 @@
             border: 1px solid rgba(0, 243, 255, 0.35);
             margin-bottom: 14px;
         }
-
         h2 {
             background: linear-gradient(90deg, #00f3ff, #ffffff, #ff4da6);
             -webkit-background-clip: text;
@@ -153,14 +98,12 @@
             font-size: 1.55rem;
             font-weight: 800;
         }
-
         p {
             color: #b4b8d0;
             font-size: 0.93rem;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             line-height: 1.55;
         }
-
         input {
             width: 100%;
             padding: 14px 16px;
@@ -171,15 +114,7 @@
             font-size: 0.95rem;
             margin-bottom: 14px;
             outline: none;
-            transition: 0.3s;
         }
-
-        input:focus {
-            border-color: #00f3ff;
-            box-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
-        }
-
-        /* Liquid Neon Button */
         button {
             width: 100%;
             padding: 15px;
@@ -192,17 +127,10 @@
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
             font-weight: 800;
             font-size: 1.02rem;
-            letter-spacing: 0.4px;
             cursor: pointer;
             box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
         }
-
-        button:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 0 32px rgba(255, 0, 127, 0.65);
-        }
-
         button:disabled {
             background: rgba(35, 35, 52, 0.8);
             animation: none;
@@ -210,13 +138,11 @@
             box-shadow: none;
             cursor: not-allowed;
         }
-
         @keyframes liquidBtn {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-
         .result-box {
             margin-top: 18px;
             display: none;
@@ -225,7 +151,6 @@
             border-radius: 12px;
             border: 1px solid rgba(0, 243, 255, 0.35);
         }
-
         .copy-btn {
             margin-top: 8px;
             background: rgba(0, 243, 255, 0.14);
@@ -234,44 +159,23 @@
             border: 1px solid rgba(0, 243, 255, 0.45);
             box-shadow: none;
         }
-
-        /* Glowing Liquid Ring Timer */
-        .timer-ring {
-            width: 96px;
-            height: 96px;
-            margin: 14px auto 22px;
-            border-radius: 50%;
+        .cf-box {
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: #ffffff;
-            background: radial-gradient(circle, rgba(0, 243, 255, 0.18), rgba(255, 0, 127, 0.12));
-            border: 2px solid #00f3ff;
-            box-shadow:
-                0 0 25px rgba(0, 243, 255, 0.55),
-                inset 0 0 18px rgba(255, 0, 127, 0.45);
-            animation: pulseRing 1.8s infinite ease-in-out;
+            margin: 14px 0 20px;
+            min-height: 65px;
         }
-
-        @keyframes pulseRing {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 22px rgba(0, 243, 255, 0.5), inset 0 0 15px rgba(255, 0, 127, 0.4);
-            }
-            50% {
-                transform: scale(1.06);
-                box-shadow: 0 0 36px rgba(255, 0, 127, 0.7), inset 0 0 22px rgba(0, 243, 255, 0.6);
-            }
+        .status-pill {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #00f3ff;
+            margin-bottom: 14px;
         }
-
         .hidden { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- Animated Liquid Neon Background -->
     <div class="liquid-bg">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
@@ -279,35 +183,49 @@
     </div>
 
     <div class="neon-wrapper">
-        <!-- 1. GENERATOR VIEW -->
+        <!-- 1. MANUAL GENERATOR VIEW -->
         <div class="card" id="generatorView">
             <span class="badge">PrimeMovie Hub</span>
-            <h2>🔗 Domain Link Generator</h2>
-            <p>Apna Shortener link paste karein aur apne domain ka protected link banayein.</p>
-            <input type="url" id="targetUrl" placeholder="https://ouo.io/... ya https://liteshort.com/..." required>
-            <button onclick="generateLink()">Convert to My Domain Link</button>
+            <h2>🔗 VPLinks + Portal Wrapper</h2>
+            <p>Koi bhi link paste karein — yeh VPLinks se shorten karke aapke domain mein wrap kar dega.</p>
+            <input type="url" id="targetUrl" placeholder="https://t.me/... ya koi bhi direct link" required>
+            <button id="genBtn" onclick="generateLink()">Shorten with VPLinks & Wrap</button>
 
             <div class="result-box" id="resultBox">
+                <small style="color:#00f3ff;display:block;margin-bottom:6px;font-weight:700;">✅ Ready (Apna Domain → VPLinks):</small>
                 <input type="text" id="generatedLink" readonly>
-                <button class="copy-btn" onclick="copyLink()">Copy Domain Link</button>
+                <button class="copy-btn" onclick="copyLink()">Copy Final Link</button>
             </div>
         </div>
 
-        <!-- 2. USER PORTAL VIEW -->
+        <!-- 2. REAL CLOUDFLARE BOT VERIFICATION VIEW -->
         <div class="card hidden" id="verifyView">
-            <span class="badge">PrimeMovie Hub Official</span>
-            <h2>🛡️ Human Verification</h2>
-            <p>Bot protection active hai. Aapka movie link verify ho raha hai, kripya wait karein...</p>
-            <div class="timer-ring" id="countdown">8</div>
-            <button id="continueBtn" disabled onclick="proceedToLink()">Please Wait...</button>
+            <span class="badge">🛡️ Secure Bot Protection</span>
+            <h2>Verify You Are Human</h2>
+            <p>Aapka link secure gateway se protect hai. Neeche security check complete hone dein:</p>
+
+            <!-- Real Cloudflare Turnstile Widget -->
+            <div class="cf-box">
+                <div class="cf-turnstile"
+                     data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
+                     data-theme="dark"
+                     data-callback="onHumanVerified"
+                     data-expired-callback="onVerifyExpired">
+                </div>
+            </div>
+
+            <div class="status-pill" id="verifyStatus">⏳ Checking browser security...</div>
+            <button id="continueBtn" disabled onclick="proceedToLink()">Waiting for Verification...</button>
         </div>
     </div>
 
     <script>
+        const VPLINKS_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
         const params = new URLSearchParams(window.location.search);
         const urlParam = params.get('url');
         const goParam = params.get('go');
         let finalDestination = "";
+        let isVerified = false;
 
         if (urlParam || goParam) {
             document.getElementById('generatorView').classList.add('hidden');
@@ -315,31 +233,72 @@
 
             try {
                 if (urlParam) {
-                    finalDestination = atob(urlParam);
+                    finalDestination = atob(decodeURIComponent(urlParam));
                 } else {
-                    const reversed = goParam.split('').reverse().join('');
+                    const reversed = decodeURIComponent(goParam).split('').reverse().join('');
                     finalDestination = atob(reversed);
                 }
-                startTimer();
             } catch (e) {
                 document.getElementById('verifyView').innerHTML = "<h2>❌ Invalid Link</h2><p>Yeh link galat ya corrupt hai.</p>";
             }
         }
 
-        function generateLink() {
+        function onHumanVerified(token) {
+            isVerified = true;
+            document.getElementById('verifyStatus').style.color = "#00ffaa";
+            document.getElementById('verifyStatus').textContent = "✅ Human Verified by Cloudflare!";
+            const btn = document.getElementById('continueBtn');
+            btn.disabled = false;
+            btn.textContent = "Get Link 👉";
+        }
+
+        function onVerifyExpired() {
+            isVerified = false;
+            document.getElementById('verifyStatus').style.color = "#ff4da6";
+            document.getElementById('verifyStatus').textContent = "⚠️ Verification expired, please check again.";
+            const btn = document.getElementById('continueBtn');
+            btn.disabled = true;
+            btn.textContent = "Waiting for Verification...";
+        }
+
+        function proceedToLink() {
+            if (isVerified && finalDestination) {
+                window.location.href = finalDestination;
+            }
+        }
+
+        async function generateLink() {
             const urlInput = document.getElementById('targetUrl').value.trim();
+            const genBtn = document.getElementById('genBtn');
+
             if (!urlInput || !urlInput.startsWith('http')) {
                 alert("Please valid link daalein (https:// ke saath)");
                 return;
             }
 
-            const base64 = btoa(urlInput);
-            const obfuscated = base64.split('').reverse().join('');
+            genBtn.disabled = true;
+            genBtn.textContent = "⏳ VPLinks se shorten ho raha hai...";
+
+            let vpShortUrl = urlInput;
+            try {
+                const apiUrl = `https://vplinks.in/api?api=${VPLINKS_API}&url=${encodeURIComponent(urlInput)}`;
+                const res = await fetch(apiUrl);
+                const data = await res.json();
+                if (data && data.status === "success" && data.shortenedUrl) {
+                    vpShortUrl = data.shortenedUrl;
+                }
+            } catch (e) {
+                vpShortUrl = `https://vplinks.in/st?api=${VPLINKS_API}&url=${encodeURIComponent(urlInput)}`;
+            }
+
+            const encodedVp = encodeURIComponent(btoa(vpShortUrl));
             const baseUrl = window.location.origin + window.location.pathname;
-            const customLink = `${baseUrl}?go=${encodeURIComponent(obfuscated)}`;
+            const customLink = `${baseUrl}?url=${encodedVp}`;
 
             document.getElementById('generatedLink').value = customLink;
             document.getElementById('resultBox').style.display = 'block';
+            genBtn.disabled = false;
+            genBtn.textContent = "Shorten with VPLinks & Wrap";
         }
 
         function copyLink() {
@@ -347,33 +306,8 @@
             copyText.select();
             copyText.setSelectionRange(0, 99999);
             navigator.clipboard.writeText(copyText.value);
-            alert("Copied! Ab ise Telegram post mein daal de.");
-        }
-
-        function startTimer() {
-            let timeLeft = 8;
-            const timerEl = document.getElementById('countdown');
-            const btn = document.getElementById('continueBtn');
-
-            const interval = setInterval(() => {
-                timeLeft--;
-                timerEl.textContent = timeLeft;
-
-                if (timeLeft <= 0) {
-                    clearInterval(interval);
-                    timerEl.textContent = "✅";
-                    btn.disabled = false;
-                    btn.textContent = "Get Link 👉";
-                }
-            }, 1000);
-        }
-
-        function proceedToLink() {
-            if (finalDestination) {
-                window.location.href = finalDestination;
-            }
+            alert("Copied!");
         }
     </script>
 </body>
-    </html>
-    
+</html>
