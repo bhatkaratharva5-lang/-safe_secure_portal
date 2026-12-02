@@ -171,6 +171,16 @@
             color: #00f3ff;
             margin-bottom: 14px;
         }
+        .bypass-alert {
+            background: rgba(255, 0, 127, 0.15);
+            border: 1px solid #ff007f;
+            color: #ff80bf;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            line-height: 1.45;
+        }
         .hidden { display: none; }
     </style>
 </head>
@@ -183,7 +193,7 @@
     </div>
 
     <div class="neon-wrapper">
-        <!-- 1. MANUAL GENERATOR VIEW -->
+        <!-- 1. MANUAL GENERATOR VIEW (Same as your old index) -->
         <div class="card" id="generatorView">
             <span class="badge">PrimeMovie Hub</span>
             <h2>🔗 VPLinks + Portal Wrapper</h2>
@@ -205,7 +215,7 @@
             <p>Aapka link secure gateway se protect hai. Neeche security check complete hone dein:</p>
 
             <!-- Real Cloudflare Turnstile Widget -->
-            <div class="cf-box">
+            <div class="cf-box" id="cfBox">
                 <div class="cf-turnstile"
                      data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
                      data-theme="dark"
@@ -216,38 +226,76 @@
 
             <div class="status-pill" id="verifyStatus">⏳ Checking browser security...</div>
             <button id="continueBtn" disabled onclick="proceedToLink()">Waiting for Verification...</button>
+            <div class="bypass-alert hidden" id="bypassBox"></div>
         </div>
     </div>
 
     <script>
+        const WORKER_API = "https://primex-earn-worker.bhatkaratharva5.workers.dev";
         const VPLINKS_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
         const params = new URLSearchParams(window.location.search);
+        const taskToken = params.get('token');
         const urlParam = params.get('url');
         const goParam = params.get('go');
         let finalDestination = "";
         let isVerified = false;
 
-        if (urlParam || goParam) {
+        if (taskToken || urlParam || goParam) {
             document.getElementById('generatorView').classList.add('hidden');
             document.getElementById('verifyView').classList.remove('hidden');
 
-            try {
-                if (urlParam) {
-                    finalDestination = atob(decodeURIComponent(urlParam));
-                } else {
-                    const reversed = decodeURIComponent(goParam).split('').reverse().join('');
-                    finalDestination = atob(reversed);
+            if (!taskToken) {
+                try {
+                    if (urlParam) {
+                        finalDestination = atob(decodeURIComponent(urlParam));
+                    } else {
+                        const reversed = decodeURIComponent(goParam).split('').reverse().join('');
+                        finalDestination = atob(reversed);
+                    }
+                } catch (e) {
+                    document.getElementById('verifyView').innerHTML = "<h2>❌ Invalid Link</h2><p>Yeh link galat ya corrupt hai.</p>";
                 }
-            } catch (e) {
-                document.getElementById('verifyView').innerHTML = "<h2>❌ Invalid Link</h2><p>Yeh link galat ya corrupt hai.</p>";
             }
         }
 
-        function onHumanVerified(token) {
-            isVerified = true;
-            document.getElementById('verifyStatus').style.color = "#00ffaa";
-            document.getElementById('verifyStatus').textContent = "✅ Human Verified by Cloudflare!";
+        async function onHumanVerified(cfToken) {
+            const statusEl = document.getElementById('verifyStatus');
             const btn = document.getElementById('continueBtn');
+
+            // NEW: Bot Task Verification (?token=XYZ)
+            if (taskToken) {
+                statusEl.textContent = "🛡️ Verifying VPLinks & Anti-Bypass...";
+                try {
+                    const res = await fetch(`${WORKER_API}/api/verify-portal`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            token: taskToken,
+                            cfTurnstileResponse: cfToken
+                        })
+                    });
+                    const data = await res.json();
+
+                    if (data.ok && data.botRedirect) {
+                        isVerified = true;
+                        finalDestination = data.botRedirect;
+                        statusEl.style.color = "#00ffaa";
+                        statusEl.textContent = "✅ Human Verified! Bot mein jakar Coins claim karein:";
+                        btn.disabled = false;
+                        btn.textContent = "Claim Coins in Bot 👉";
+                    } else {
+                        showBypassError(data.error || "⚠️ Bypass Detected! Tumne VPLinks skip kiya. Phir se karo.");
+                    }
+                } catch (e) {
+                    showBypassError("⚠️ Server error. Phir se try karo.");
+                }
+                return;
+            }
+
+            // OLD: Normal Manual Wrapper Link (?url= or ?go=)
+            isVerified = true;
+            statusEl.style.color = "#00ffaa";
+            statusEl.textContent = "✅ Human Verified by Cloudflare!";
             btn.disabled = false;
             btn.textContent = "Get Link 👉";
         }
@@ -265,6 +313,15 @@
             if (isVerified && finalDestination) {
                 window.location.href = finalDestination;
             }
+        }
+
+        function showBypassError(msg) {
+            document.getElementById('cfBox').classList.add('hidden');
+            document.getElementById('verifyStatus').classList.add('hidden');
+            document.getElementById('continueBtn').classList.add('hidden');
+            const box = document.getElementById('bypassBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
         }
 
         async function generateLink() {
