@@ -62,7 +62,6 @@
         .copy-btn { margin-top: 8px; background: rgba(0, 243, 255, 0.14); animation: none; color: #00f3ff; border: 1px solid rgba(0, 243, 255, 0.45); box-shadow: none; }
         .cf-box { display: flex; justify-content: center; margin: 14px 0 20px; min-height: 65px; }
         .status-pill { font-size: 0.82rem; font-weight: 700; color: #00f3ff; margin-bottom: 14px; }
-        .bypass-alert { background: rgba(255, 0, 127, 0.15); border: 1px solid #ff007f; color: #ff80bf; padding: 14px; border-radius: 12px; font-size: 0.9rem; margin-top: 12px; line-height: 1.45; }
         .hidden { display: none; }
     </style>
 </head>
@@ -75,12 +74,12 @@
     <div class="neon-wrapper">
         <div class="card" id="generatorView">
             <span class="badge">PrimeMovie Hub</span>
-            <h2>🔗 VPLinks + Portal Wrapper</h2>
-            <p>Koi bhi link paste karein — yeh VPLinks se shorten karke aapke domain mein wrap kar dega.</p>
+            <h2>🔗 VPLink + Portal Wrapper</h2>
+            <p>Koi bhi link paste karein — yeh VPLink se shorten karke aapke domain mein wrap kar dega.</p>
             <input type="url" id="targetUrl" placeholder="https://t.me/... ya koi bhi direct link" required>
-            <button id="genBtn" onclick="generateLink()">Shorten with VPLinks & Wrap</button>
+            <button id="genBtn" onclick="generateLink()">Shorten with VPLink & Wrap</button>
             <div class="result-box" id="resultBox">
-                <small style="color:#00f3ff;display:block;margin-bottom:6px;font-weight:700;">✅ Ready (Apna Domain → VPLinks):</small>
+                <small style="color:#00f3ff;display:block;margin-bottom:6px;font-weight:700;">✅ Ready (Apna Domain → VPLink):</small>
                 <input type="text" id="generatedLink" readonly>
                 <button class="copy-btn" onclick="copyLink()">Copy Final Link</button>
             </div>
@@ -100,13 +99,12 @@
             </div>
             <div class="status-pill" id="verifyStatus">⏳ Checking browser security...</div>
             <button id="continueBtn" disabled onclick="proceedToLink()">Waiting for Verification...</button>
-            <div class="bypass-alert hidden" id="bypassBox"></div>
         </div>
     </div>
 
     <script>
-        const WORKER_API = "https://primex-earn-worker.bhatkaratharva5.workers.dev";
-        const VPLINKS_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
+        const BOT_USERNAME = "PrimeXEarnXBot";
+        const VPLINK_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
         const params = new URLSearchParams(window.location.search);
         const taskToken = params.get('token');
         const urlParam = params.get('url');
@@ -132,36 +130,17 @@
             }
         }
 
-        async function onHumanVerified(cfToken) {
+        function onHumanVerified(cfToken) {
             const statusEl = document.getElementById('verifyStatus');
             const btn = document.getElementById('continueBtn');
 
             if (taskToken) {
-                statusEl.textContent = "🛡️ Verifying VPLinks & Anti-Bypass...";
-                try {
-                    const res = await fetch(`${WORKER_API}/api/verify-portal`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            token: taskToken,
-                            cfTurnstileResponse: cfToken
-                        })
-                    });
-                    const data = await res.json();
-
-                    if (data.ok && data.botRedirect) {
-                        isVerified = true;
-                        finalDestination = data.botRedirect;
-                        statusEl.style.color = "#00ffaa";
-                        statusEl.textContent = "✅ Human Verified! Bot mein jakar Coins claim karein:";
-                        btn.disabled = false;
-                        btn.textContent = "Claim Coins in Bot 👉";
-                    } else {
-                        showBypassError(data.error || "⚠️ Bypass Detected! Tumne VPLinks skip kiya. Phir se karo.");
-                    }
-                } catch (e) {
-                    showBypassError("⚠️ Server error. Phir se try karo.");
-                }
+                isVerified = true;
+                finalDestination = `https://t.me/${BOT_USERNAME}?start=claim_${taskToken}`;
+                statusEl.style.color = "#00ffaa";
+                statusEl.textContent = "✅ Human Verified! Bot mein jakar Coins claim karein:";
+                btn.disabled = false;
+                btn.textContent = "Claim Coins in Bot 👉";
                 return;
             }
 
@@ -187,15 +166,6 @@
             }
         }
 
-        function showBypassError(msg) {
-            document.getElementById('cfBox').classList.add('hidden');
-            document.getElementById('verifyStatus').classList.add('hidden');
-            document.getElementById('continueBtn').classList.add('hidden');
-            const box = document.getElementById('bypassBox');
-            box.textContent = msg;
-            box.classList.remove('hidden');
-        }
-
         async function generateLink() {
             const urlInput = document.getElementById('targetUrl').value.trim();
             const genBtn = document.getElementById('genBtn');
@@ -206,19 +176,17 @@
             }
 
             genBtn.disabled = true;
-            genBtn.textContent = "⏳ VPLinks se shorten ho raha hai...";
+            genBtn.textContent = "⏳ VPLink se shorten ho raha hai...";
 
-            let vpShortUrl = urlInput;
+            let vpShortUrl = `https://vplink.in/st?api=${VPLINK_API}&url=${encodeURIComponent(urlInput)}`;
             try {
-                const apiUrl = `https://vplinks.in/api?api=${VPLINKS_API}&url=${encodeURIComponent(urlInput)}`;
+                const apiUrl = `https://vplink.in/api?api=${VPLINK_API}&url=${encodeURIComponent(urlInput)}`;
                 const res = await fetch(apiUrl);
                 const data = await res.json();
                 if (data && data.status === "success" && data.shortenedUrl) {
                     vpShortUrl = data.shortenedUrl;
                 }
-            } catch (e) {
-                vpShortUrl = `https://vplinks.in/st?api=${VPLINKS_API}&url=${encodeURIComponent(urlInput)}`;
-            }
+            } catch (e) {}
 
             const encodedVp = encodeURIComponent(btoa(vpShortUrl));
             const baseUrl = window.location.origin + window.location.pathname;
@@ -227,7 +195,7 @@
             document.getElementById('generatedLink').value = customLink;
             document.getElementById('resultBox').style.display = 'block';
             genBtn.disabled = false;
-            genBtn.textContent = "Shorten with VPLinks & Wrap";
+            genBtn.textContent = "Shorten with VPLink & Wrap";
         }
 
         function copyLink() {
