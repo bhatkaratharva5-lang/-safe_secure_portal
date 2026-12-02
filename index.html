@@ -112,14 +112,35 @@
         let finalDestination = "";
         let isVerified = false;
 
+        // Load Ad Tags ONLY on visitor verification pages (prevents self-clicks on admin generator view)
+        function loadAdScripts() {
+            (function(s){s.dataset.zone='12401942';s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+
+            var s2 = document.createElement('script');
+            s2.src = "https://quge5.com/88/tag.min.js";
+            s2.setAttribute("data-zone", "319130");
+            s2.async = true;
+            s2.setAttribute("data-cfasync", "false");
+            document.body.appendChild(s2);
+
+            (function(s){s.dataset.zone='12366363';s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+        }
+
         if (taskToken || urlParam || goParam) {
             document.getElementById('generatorView').classList.add('hidden');
             document.getElementById('verifyView').classList.remove('hidden');
+            loadAdScripts();
 
             if (!taskToken) {
                 try {
                     if (urlParam) {
-                        finalDestination = atob(decodeURIComponent(urlParam));
+                        const decodedParam = decodeURIComponent(urlParam);
+                        // Supports both Base64-encoded URLs (from web generator) and plain URLs (from Telegram bot)
+                        if (decodedParam.startsWith('http://') || decodedParam.startsWith('https://')) {
+                            finalDestination = decodedParam;
+                        } else {
+                            finalDestination = atob(decodedParam);
+                        }
                     } else {
                         const reversed = decodeURIComponent(goParam).split('').reverse().join('');
                         finalDestination = atob(reversed);
