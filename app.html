@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeX Earn App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: #030308; color: #fff; min-height: 100vh; padding: 16px;
+      max-width: 460px; margin: 0 auto; position: relative; overflow-x: hidden;
+    }
+    .glow {
+      position: fixed; width: 280px; height: 280px; border-radius: 50%;
+      filter: blur(80px); opacity: 0.45; z-index: -1; pointer-events: none;
+    }
+    .g1 { background: #00f3ff; top: -60px; left: -60px; }
+    .g2 { background: #ff007f; bottom: -60px; right: -60px; }
+
+    .wallet {
+      background: rgba(14, 14, 24, 0.9); border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 20px; padding: 20px; display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 16px; box-shadow: 0 0 25px rgba(0, 243, 255, 0.12);
+    }
+    .w-label { font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; }
+    .w-coins {
+      font-size: 2rem; font-weight: 800; margin-top: 4px;
+      background: linear-gradient(90deg, #00f3ff, #00ffaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .user-pill {
+      background: rgba(0, 243, 255, 0.12); border: 1px solid rgba(0, 243, 255, 0.35);
+      color: #00f3ff; padding: 6px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+    }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      background: rgba(14, 14, 24, 0.85); border: 1px solid #1e1e30; color: #94a3b8;
+      padding: 12px; border-radius: 12px; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .tab.active { border-color: #00f3ff; color: #fff; background: rgba(0, 243, 255, 0.14); }
+
+    .card {
+      background: rgba(14, 14, 24, 0.9); border: 1px solid #1e1e32;
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card h3 { font-size: 1rem; }
+    .tag {
+      background: rgba(0, 255, 170, 0.14); color: #00ffaa; padding: 4px 10px;
+      border-radius: 8px; font-size: 0.8rem; font-weight: 800;
+    }
+    .card p { color: #a1a1aa; font-size: 0.85rem; line-height: 1.45; margin-bottom: 14px; }
+
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px; font-weight: 800;
+      font-size: 0.95rem; cursor: pointer; color: #000;
+      background: linear-gradient(90deg, #00f3ff, #00ffaa);
+    }
+    .btn:disabled { background: #27273a; color: #71717a; cursor: not-allowed; }
+    .btn-outline {
+      background: transparent; border: 1px solid #00f3ff; color: #00f3ff; margin-bottom: 8px;
+      display: block; text-align: center; text-decoration: none;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #111827; border: 1px solid #00f3ff; color: #fff; padding: 10px 18px;
+      border-radius: 99px; font-size: 0.85rem; display: none; z-index: 99; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+
+  <div class="wallet">
+    <div>
+      <div class="w-label">Total Wallet</div>
+      <div class="w-coins"><span id="coinCount">0</span> Coins</div>
+    </div>
+    <div class="user-pill" id="userName">PrimeX User</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="openTab('earn', this)">⚡ Earn Tasks</div>
+    <div class="tab" onclick="openTab('redeem', this)">🎁 Redeem</div>
+  </div>
+
+  <!-- EARN TAB -->
+  <div id="earn" class="section active">
+    <div class="card">
+      <div class="card-head">
+        <h3>1. Daily VPLinks Task</h3>
+        <span class="tag">+12 Coins</span>
+      </div>
+      <p>VPLinks complete karo → Security Portal par Turnstile verify karo → Coins automatic wallet mein add honge!</p>
+      <button class="btn" id="vpBtn" onclick="startVPLink()">🚀 Start VPLinks Task</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>2. Official Telegram Updates</h3>
+        <span class="tag">Bonus</span>
+      </div>
+      <p>Naye tasks aur daily promo codes ke liye official bot updates check karte raho.</p>
+      <a class="btn btn-outline" href="https://t.me/PrimeXEarnXBot" target="_blank">Open @PrimeXEarnXBot</a>
+    </div>
+  </div>
+
+  <!-- REDEEM TAB -->
+  <div id="redeem" class="section">
+    <div class="card">
+      <div class="card-head">
+        <h3>₹10 UPI / Google Play Code</h3>
+        <span class="tag">1,000 Coins</span>
+      </div>
+      <p>1,000 Coins poore hote hi UPI ya Redeem Code claim karein.</p>
+      <button class="btn" onclick="requestRedeem('₹10 UPI / Code', 1000)">Redeem 1,000 Coins</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>₹25 UPI / Google Play Code</h3>
+        <span class="tag">2,500 Coins</span>
+      </div>
+      <p>Fast payout within 24 hours.</p>
+      <button class="btn" onclick="requestRedeem('₹25 UPI / Code', 2500)">Redeem 2,500 Coins</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WORKER_URL = "https://primex-earn-worker.bhatkaratharva5.workers.dev";
+    const API_SECRET = "PrimeXAthu";
+
+    const tg = window.Telegram?.WebApp;
+    let userId = null;
+    let currentCoins = 0;
+
+    if (tg) {
+      tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      if (u) {
+        userId = u.id;
+        document.getElementById("userName").textContent = u.first_name;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 3000);
+    }
+
+    function openTab(name, el) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.getElementById(name).classList.add("active");
+      el.classList.add("active");
+    }
+
+    async function loadBalance() {
+      if (!userId) return;
+      try {
+        const res = await fetch(`${WORKER_URL}/api/balance?userId=${userId}`);
+        const data = await res.json();
+        if (data.ok) {
+          currentCoins = data.coins || 0;
+          document.getElementById("coinCount").textContent = currentCoins;
+        }
+      } catch (e) {}
+    }
+
+    async function startVPLink() {
+      if (!userId) {
+        return showToast("⚠️ Please open this app inside @PrimeXEarnXBot!");
+      }
+      const btn = document.getElementById("vpBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Generating VPLinks...";
+
+      try {
+        const res = await fetch(`${WORKER_URL}/api/create-task`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: userId, secret: API_SECRET })
+        });
+        const data = await res.json();
+
+        if (data.ok && data.shortUrl) {
+          // External browser / Chrome mein kholne ke liye openLink use karo taaki VPLinks view 100% count ho!
+          if (tg && tg.openLink) {
+            tg.openLink(data.shortUrl);
+          } else {
+            window.open(data.shortUrl, "_blank");
+          }
+          btn.textContent = "✅ Link Opened! Complete & Verify";
+        } else if (data.error === "cooldown") {
+          showToast("⏳ Daily limit reached! Come back after 24h.");
+          btn.textContent = "⏳ Completed Today (24h Cooldown)";
+        } else {
+          showToast("⚠️ Error generating link. Try again.");
+          btn.disabled = false;
+          btn.textContent = "🚀 Start VPLinks Task";
+        }
+      } catch (e) {
+        showToast("⚠️ Network error.");
+        btn.disabled = false;
+        btn.textContent = "🚀 Start VPLinks Task";
+      }
+    }
+
+    function requestRedeem(item, cost) {
+      if (currentCoins < cost) {
+        return showToast(`❌ Need ${cost} Coins (You have ${currentCoins})`);
+      }
+      showToast(`✅ Send /redeem in @PrimeXEarnXBot to claim ${item}!`);
+    }
+
+    loadBalance();
+  </script>
+</body>
+</html>
