@@ -4,40 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Link Gateway</title>
-    <!-- Real Cloudflare Turnstile Script -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, -apple-system, sans-serif; }
         body {
-            background-color: #030308;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            overflow: hidden;
-            position: relative;
+            background-color: #030308; color: #ffffff; display: flex; justify-content: center;
+            align-items: center; min-height: 100vh; padding: 20px; overflow: hidden; position: relative;
         }
-        .liquid-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            filter: blur(65px);
-            opacity: 0.75;
-            pointer-events: none;
-        }
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            animation: liquidMove 12s infinite alternate ease-in-out;
-        }
+        .liquid-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; filter: blur(65px); opacity: 0.75; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; animation: liquidMove 12s infinite alternate ease-in-out; }
         .blob-1 { width: 340px; height: 340px; background: radial-gradient(circle, #00f3ff, #0066ff); top: -8%; left: -8%; }
         .blob-2 { width: 360px; height: 360px; background: radial-gradient(circle, #ff007f, #7a00ff); bottom: -10%; right: -8%; animation-delay: -4s; }
         .blob-3 { width: 260px; height: 260px; background: radial-gradient(circle, #00ffaa, #00b8ff); top: 45%; left: 50%; transform: translate(-50%, -50%); animation-duration: 9s; }
@@ -47,160 +22,63 @@
             100% { transform: translate(-25px, 25px) scale(0.95) rotate(240deg); border-radius: 38% 62% 52% 48% / 42% 55% 45% 58%; }
         }
         .neon-wrapper {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 440px;
-            padding: 2.5px;
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.25), 0 0 65px rgba(255, 0, 127, 0.18);
+            position: relative; z-index: 1; width: 100%; max-width: 440px; padding: 2.5px;
+            border-radius: 22px; overflow: hidden; box-shadow: 0 0 35px rgba(0, 243, 255, 0.25), 0 0 65px rgba(255, 0, 127, 0.18);
         }
         .neon-wrapper::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
+            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
             background: conic-gradient(from 0deg, #00f3ff, #ff007f, #7a00ff, #00ffaa, #00f3ff);
-            animation: spinBorder 4.5s linear infinite;
-            z-index: -1;
+            animation: spinBorder 4.5s linear infinite; z-index: -1;
         }
         @keyframes spinBorder { 100% { transform: rotate(360deg); } }
         .card {
-            background: rgba(10, 10, 18, 0.88);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border-radius: 20px;
-            padding: 32px 24px;
-            width: 100%;
-            text-align: center;
+            background: rgba(10, 10, 18, 0.88); backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px); border-radius: 20px; padding: 32px 24px; width: 100%; text-align: center;
         }
         .badge {
-            display: inline-block;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #00f3ff;
-            background: rgba(0, 243, 255, 0.1);
-            border: 1px solid rgba(0, 243, 255, 0.35);
-            margin-bottom: 14px;
+            display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; color: #00f3ff; background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.35); margin-bottom: 14px;
         }
         h2 {
             background: linear-gradient(90deg, #00f3ff, #ffffff, #ff4da6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            font-size: 1.55rem;
-            font-weight: 800;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; font-size: 1.55rem; font-weight: 800;
         }
-        p {
-            color: #b4b8d0;
-            font-size: 0.93rem;
-            margin-bottom: 20px;
-            line-height: 1.55;
-        }
+        p { color: #b4b8d0; font-size: 0.93rem; margin-bottom: 20px; line-height: 1.55; }
         input {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 243, 255, 0.25);
-            background: rgba(5, 5, 12, 0.85);
-            color: #fff;
-            font-size: 0.95rem;
-            margin-bottom: 14px;
-            outline: none;
+            width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.25);
+            background: rgba(5, 5, 12, 0.85); color: #fff; font-size: 0.95rem; margin-bottom: 14px; outline: none;
         }
         button {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
+            width: 100%; padding: 15px; border: none; border-radius: 12px;
             background: linear-gradient(270deg, #00f3ff, #0077ff, #ff007f, #00f3ff);
-            background-size: 300% 300%;
-            animation: liquidBtn 4s ease infinite;
-            color: #ffffff;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-            font-weight: 800;
-            font-size: 1.02rem;
-            cursor: pointer;
-            box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
-            transition: transform 0.2s;
+            background-size: 300% 300%; animation: liquidBtn 4s ease infinite; color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); font-weight: 800; font-size: 1.02rem; cursor: pointer;
+            box-shadow: 0 0 22px rgba(0, 243, 255, 0.45); transition: transform 0.2s;
         }
-        button:disabled {
-            background: rgba(35, 35, 52, 0.8);
-            animation: none;
-            color: #7b8098;
-            box-shadow: none;
-            cursor: not-allowed;
-        }
-        @keyframes liquidBtn {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .result-box {
-            margin-top: 18px;
-            display: none;
-            background: rgba(5, 5, 12, 0.8);
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 243, 255, 0.35);
-        }
-        .copy-btn {
-            margin-top: 8px;
-            background: rgba(0, 243, 255, 0.14);
-            animation: none;
-            color: #00f3ff;
-            border: 1px solid rgba(0, 243, 255, 0.45);
-            box-shadow: none;
-        }
-        .cf-box {
-            display: flex;
-            justify-content: center;
-            margin: 14px 0 20px;
-            min-height: 65px;
-        }
-        .status-pill {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #00f3ff;
-            margin-bottom: 14px;
-        }
-        .bypass-alert {
-            background: rgba(255, 0, 127, 0.15);
-            border: 1px solid #ff007f;
-            color: #ff80bf;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            margin-top: 12px;
-            line-height: 1.45;
-        }
+        button:disabled { background: rgba(35, 35, 52, 0.8); animation: none; color: #7b8098; box-shadow: none; cursor: not-allowed; }
+        @keyframes liquidBtn { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .result-box { margin-top: 18px; display: none; background: rgba(5, 5, 12, 0.8); padding: 14px; border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.35); }
+        .copy-btn { margin-top: 8px; background: rgba(0, 243, 255, 0.14); animation: none; color: #00f3ff; border: 1px solid rgba(0, 243, 255, 0.45); box-shadow: none; }
+        .cf-box { display: flex; justify-content: center; margin: 14px 0 20px; min-height: 65px; }
+        .status-pill { font-size: 0.82rem; font-weight: 700; color: #00f3ff; margin-bottom: 14px; }
+        .bypass-alert { background: rgba(255, 0, 127, 0.15); border: 1px solid #ff007f; color: #ff80bf; padding: 14px; border-radius: 12px; font-size: 0.9rem; margin-top: 12px; line-height: 1.45; }
         .hidden { display: none; }
     </style>
 </head>
 <body>
-
     <div class="liquid-bg">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
-
     <div class="neon-wrapper">
-        <!-- 1. MANUAL GENERATOR VIEW (Same as your old index) -->
         <div class="card" id="generatorView">
             <span class="badge">PrimeMovie Hub</span>
             <h2>🔗 VPLinks + Portal Wrapper</h2>
             <p>Koi bhi link paste karein — yeh VPLinks se shorten karke aapke domain mein wrap kar dega.</p>
             <input type="url" id="targetUrl" placeholder="https://t.me/... ya koi bhi direct link" required>
             <button id="genBtn" onclick="generateLink()">Shorten with VPLinks & Wrap</button>
-
             <div class="result-box" id="resultBox">
                 <small style="color:#00f3ff;display:block;margin-bottom:6px;font-weight:700;">✅ Ready (Apna Domain → VPLinks):</small>
                 <input type="text" id="generatedLink" readonly>
@@ -208,13 +86,10 @@
             </div>
         </div>
 
-        <!-- 2. REAL CLOUDFLARE BOT VERIFICATION VIEW -->
         <div class="card hidden" id="verifyView">
             <span class="badge">🛡️ Secure Bot Protection</span>
             <h2>Verify You Are Human</h2>
             <p>Aapka link secure gateway se protect hai. Neeche security check complete hone dein:</p>
-
-            <!-- Real Cloudflare Turnstile Widget -->
             <div class="cf-box" id="cfBox">
                 <div class="cf-turnstile"
                      data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
@@ -223,7 +98,6 @@
                      data-expired-callback="onVerifyExpired">
                 </div>
             </div>
-
             <div class="status-pill" id="verifyStatus">⏳ Checking browser security...</div>
             <button id="continueBtn" disabled onclick="proceedToLink()">Waiting for Verification...</button>
             <div class="bypass-alert hidden" id="bypassBox"></div>
@@ -262,7 +136,6 @@
             const statusEl = document.getElementById('verifyStatus');
             const btn = document.getElementById('continueBtn');
 
-            // NEW: Bot Task Verification (?token=XYZ)
             if (taskToken) {
                 statusEl.textContent = "🛡️ Verifying VPLinks & Anti-Bypass...";
                 try {
@@ -292,7 +165,6 @@
                 return;
             }
 
-            // OLD: Normal Manual Wrapper Link (?url= or ?go=)
             isVerified = true;
             statusEl.style.color = "#00ffaa";
             statusEl.textContent = "✅ Human Verified by Cloudflare!";
