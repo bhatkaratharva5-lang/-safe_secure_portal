@@ -68,7 +68,7 @@
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: #111827; border: 1px solid #00f3ff; color: #fff; padding: 10px 18px;
-      border-radius: 99px; font-size: 0.85rem; display: none; z-index: 99; white-space: nowrap;
+      border-radius: 99px; font-size: 0.85rem; display: none; z-index: 99; max-width: 90%; text-align: center;
     }
   </style>
 </head>
@@ -89,7 +89,6 @@
     <div class="tab" onclick="openTab('redeem', this)">🎁 Redeem</div>
   </div>
 
-  <!-- EARN TAB -->
   <div id="earn" class="section active">
     <div class="card">
       <div class="card-head">
@@ -110,7 +109,6 @@
     </div>
   </div>
 
-  <!-- REDEEM TAB -->
   <div id="redeem" class="section">
     <div class="card">
       <div class="card-head">
@@ -154,7 +152,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 3000);
+      setTimeout(() => t.style.display = "none", 3500);
     }
 
     function openTab(name, el) {
@@ -172,6 +170,8 @@
         if (data.ok) {
           currentCoins = data.coins || 0;
           document.getElementById("coinCount").textContent = currentCoins;
+        } else if (data.error) {
+          showToast("⚠️ " + data.error);
         }
       } catch (e) {}
     }
@@ -193,7 +193,6 @@
         const data = await res.json();
 
         if (data.ok && data.shortUrl) {
-          // External browser / Chrome mein kholne ke liye openLink use karo taaki VPLinks view 100% count ho!
           if (tg && tg.openLink) {
             tg.openLink(data.shortUrl);
           } else {
@@ -204,12 +203,12 @@
           showToast("⏳ Daily limit reached! Come back after 24h.");
           btn.textContent = "⏳ Completed Today (24h Cooldown)";
         } else {
-          showToast("⚠️ Error generating link. Try again.");
+          showToast("⚠️ " + (data.error || "Error generating link."));
           btn.disabled = false;
           btn.textContent = "🚀 Start VPLinks Task";
         }
       } catch (e) {
-        showToast("⚠️ Network error.");
+        showToast("⚠️ Network error: " + e.message);
         btn.disabled = false;
         btn.textContent = "🚀 Start VPLinks Task";
       }
