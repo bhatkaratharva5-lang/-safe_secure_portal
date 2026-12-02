@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-Hour Bot Verification</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: #04040a; color: #fff; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .card {
+      background: #0e0e1a; border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 20px; padding: 24px; max-width: 390px; width: 100%;
+      text-align: center; box-shadow: 0 0 30px rgba(0, 243, 255, 0.12);
+    }
+    h2 { font-size: 1.25rem; color: #00f3ff; margin-bottom: 6px; }
+    p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 18px; }
+
+    .math-box {
+      background: #161628; border: 1px solid #262642; border-radius: 14px;
+      padding: 14px; margin-bottom: 16px;
+    }
+    .math-q { font-size: 1.35rem; font-weight: 800; color: #00ffaa; margin-bottom: 10px; }
+    input[type="number"] {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #00f3ff55;
+      background: #090912; color: #fff; font-size: 1.1rem; font-weight: 700;
+      text-align: center; outline: none;
+    }
+    input[type="number"]:focus { border-color: #00f3ff; }
+
+    .captcha-wrap {
+      display: flex; justify-content: center; margin: 14px 0; min-height: 78px;
+    }
+
+    button {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      font-weight: 800; font-size: 1rem; cursor: pointer; color: #000;
+      background: linear-gradient(90deg, #00f3ff, #00ffaa);
+      transition: opacity 0.2s;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .msg { margin-top: 12px; font-size: 0.85rem; font-weight: 600; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🛡️ 24-Hour Security Check</h2>
+    <p>Solve the quick math calculation and hCaptcha to unlock the bot for 24 hours.</p>
+
+    <div class="math-box">
+      <div class="math-q" id="mathQuestion">Loading...</div>
+      <input type="number" id="mathInput" placeholder="Enter your answer" />
+    </div>
+
+    <div class="captcha-wrap">
+      <div class="h-captcha"
+           data-sitekey="e0dea8a2-d5a0-4cfc-ad38-c7469e9e3768"
+           data-theme="dark"
+           data-callback="onHcaptchaSuccess"
+           data-expired-callback="onHcaptchaExpired">
+      </div>
+    </div>
+
+    <button id="verifyBtn" onclick="submitVerification()" disabled>Complete Captcha First</button>
+    <div class="msg" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+
+    const BOT_USERNAME = "PrimeXEarnXBot";
+    const urlParams = new URLSearchParams(window.location.search);
+    const verifyToken = urlParams.get("token") || "";
+
+    const num1 = Math.floor(Math.random() * 18) + 4;
+    const num2 = Math.floor(Math.random() * 14) + 3;
+    const correctAns = num1 + num2;
+    document.getElementById("mathQuestion").textContent = `${num1} + ${num2} = ?`;
+
+    let hcaptchaToken = "";
+    const btn = document.getElementById("verifyBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function onHcaptchaSuccess(token) {
+      hcaptchaToken = token;
+      btn.disabled = false;
+      btn.textContent = "✅ Verify & Unlock Bot";
+      statusMsg.style.color = "#00ffaa";
+      statusMsg.textContent = "Captcha solved! Enter math answer & click Verify.";
+    }
+
+    function onHcaptchaExpired() {
+      hcaptchaToken = "";
+      btn.disabled = true;
+      btn.textContent = "Captcha Expired - Solve Again";
+    }
+
+    function submitVerification() {
+      const rawVal = document.getElementById("mathInput").value.trim();
+      const userAns = Number(rawVal);
+
+      if (!hcaptchaToken) {
+        statusMsg.style.color = "#ff5577";
+        statusMsg.textContent = "❌ Please complete the hCaptcha first!";
+        return;
+      }
+
+      if (rawVal === "" || userAns !== correctAns) {
+        statusMsg.style.color = "#ff5577";
+        statusMsg.textContent = "❌ Wrong math answer! Try again.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Verifying...";
+      statusMsg.style.color = "#00ffaa";
+      statusMsg.textContent = "✅ Verified! Returning to Telegram...";
+
+      // Session token aur hCaptcha token dono bhejo
+      const payload = `verified|${verifyToken}|${hcaptchaToken}`;
+
+      if (tg && tg.initData && tg.sendData) {
+        tg.sendData(payload);
+      } else {
+        window.location.href = `https://t.me/${BOT_USERNAME}?start=verified_${verifyToken}`;
+      }
+    }
+  </script>
+</body>
+  </html>
+  
