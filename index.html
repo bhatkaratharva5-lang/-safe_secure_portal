@@ -73,7 +73,7 @@
     </div>
     <div class="neon-wrapper">
         <div class="card" id="generatorView">
-            <span class="badge">PrimeMovie Hub</span>
+            <span class="badge">PrimeX Hub</span>
             <h2>🔗 VPLink + Portal Wrapper</h2>
             <p>Koi bhi link paste karein — yeh VPLink se shorten karke aapke domain mein wrap kar dega.</p>
             <input type="url" id="targetUrl" placeholder="https://t.me/... ya koi bhi direct link" required>
@@ -104,7 +104,7 @@
 
     <script>
         const params = new URLSearchParams(window.location.search);
-        const BOT_USERNAME = params.get('bot') || "PrimeXEarnXBot";
+        const BOT_USERNAME = params.get('bot') || "PrimeXRewardsBot";
         const VPLINK_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
         const taskToken = params.get('token');
         const claimToken = params.get('claim');
@@ -113,7 +113,6 @@
         let finalDestination = "";
         let isVerified = false;
 
-        // Load Ad Tags ONLY on visitor verification pages (prevents self-clicks on admin generator view)
         function loadAdScripts() {
             (function(s){s.dataset.zone='12401942';s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
 
@@ -242,4 +241,5 @@
         }
     </script>
 </body>
-</html>
+    </html>
+    
