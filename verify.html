@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>24-Hour Bot Verification</title>
+  <title>Stage 1 Bot Security Check</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
   <style>
@@ -48,8 +48,8 @@
 </head>
 <body>
   <div class="card">
-    <h2>🛡️ 24-Hour Security Check</h2>
-    <p>Solve the quick math calculation and hCaptcha to unlock the bot for 24 hours.</p>
+    <h2>🛡️ Stage 1: Human Security Check</h2>
+    <p>Solve the quick math calculation and hCaptcha to proceed to Stage 2.</p>
 
     <div class="math-box">
       <div class="math-q" id="mathQuestion">Loading...</div>
@@ -73,8 +73,8 @@
     const tg = window.Telegram?.WebApp;
     if (tg) tg.expand();
 
-    const BOT_USERNAME = "PrimeXEarnXBot";
     const urlParams = new URLSearchParams(window.location.search);
+    const BOT_USERNAME = urlParams.get("bot") || "PrimeXEarnXBot";
     const verifyToken = urlParams.get("token") || "";
 
     const num1 = Math.floor(Math.random() * 18) + 4;
@@ -89,7 +89,7 @@
     function onHcaptchaSuccess(token) {
       hcaptchaToken = token;
       btn.disabled = false;
-      btn.textContent = "✅ Verify & Unlock Bot";
+      btn.textContent = "✅ Verify & Continue to Stage 2";
       statusMsg.style.color = "#00ffaa";
       statusMsg.textContent = "Captcha solved! Enter math answer & click Verify.";
     }
@@ -117,20 +117,12 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "⏳ Verifying...";
+      btn.textContent = "⏳ Verified! Redirecting...";
       statusMsg.style.color = "#00ffaa";
-      statusMsg.textContent = "✅ Verified! Returning to Telegram...";
+      statusMsg.textContent = "✅ Stage 1 Passed! Returning to Telegram...";
 
-      // Session token aur hCaptcha token dono bhejo
-      const payload = `verified|${verifyToken}|${hcaptchaToken}`;
-
-      if (tg && tg.initData && tg.sendData) {
-        tg.sendData(payload);
-      } else {
-        window.location.href = `https://t.me/${BOT_USERNAME}?start=verified_${verifyToken}`;
-      }
+      window.location.href = `https://t.me/${BOT_USERNAME}?start=verified_${encodeURIComponent(verifyToken)}`;
     }
   </script>
 </body>
-  </html>
-  
+</html>
