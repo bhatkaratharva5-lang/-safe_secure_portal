@@ -86,9 +86,9 @@
         </div>
 
         <div class="card hidden" id="verifyView">
-            <span class="badge">🛡️ Secure Bot Protection</span>
-            <h2>Verify You Are Human</h2>
-            <p>Aapka link secure gateway se protect hai. Neeche security check complete hone dein:</p>
+            <span class="badge" id="verifyBadge">🛡️ Secure Bot Protection</span>
+            <h2 id="verifyTitle">Verify You Are Human</h2>
+            <p id="verifyDesc">Aapka link secure gateway se protect hai. Neeche security check complete hone dein:</p>
             <div class="cf-box" id="cfBox">
                 <div class="cf-turnstile"
                      data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
@@ -103,10 +103,11 @@
     </div>
 
     <script>
-        const BOT_USERNAME = "PrimeXEarnXBot";
-        const VPLINK_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
         const params = new URLSearchParams(window.location.search);
+        const BOT_USERNAME = params.get('bot') || "PrimeXEarnXBot";
+        const VPLINK_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
         const taskToken = params.get('token');
+        const claimToken = params.get('claim');
         const urlParam = params.get('url');
         const goParam = params.get('go');
         let finalDestination = "";
@@ -126,16 +127,20 @@
             (function(s){s.dataset.zone='12366363';s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
         }
 
-        if (taskToken || urlParam || goParam) {
+        if (taskToken || claimToken || urlParam || goParam) {
             document.getElementById('generatorView').classList.add('hidden');
             document.getElementById('verifyView').classList.remove('hidden');
             loadAdScripts();
 
-            if (!taskToken) {
+            if (claimToken) {
+                document.getElementById('verifyBadge').textContent = "🛡️ Final Anti-Bypass Gate";
+                document.getElementById('verifyTitle').textContent = "Final Reward Unlock Check";
+                document.getElementById('verifyDesc').textContent = "VPLink step complete! Final Turnstile check pass karke apna reward unlock karein:";
+                finalDestination = `https://t.me/${BOT_USERNAME}?start=claim_${encodeURIComponent(claimToken)}`;
+            } else if (!taskToken) {
                 try {
                     if (urlParam) {
                         const decodedParam = decodeURIComponent(urlParam);
-                        // Supports both Base64-encoded URLs (from web generator) and plain URLs (from Telegram bot)
                         if (decodedParam.startsWith('http://') || decodedParam.startsWith('https://')) {
                             finalDestination = decodedParam;
                         } else {
@@ -155,6 +160,15 @@
             const statusEl = document.getElementById('verifyStatus');
             const btn = document.getElementById('continueBtn');
 
+            if (claimToken) {
+                isVerified = true;
+                statusEl.style.color = "#00ffaa";
+                statusEl.textContent = "✅ All Gates Passed! Bot mein jakar Reward unlock karein:";
+                btn.disabled = false;
+                btn.textContent = "Unlock Reward in Bot 🎁";
+                return;
+            }
+
             if (taskToken) {
                 isVerified = true;
                 finalDestination = `https://t.me/${BOT_USERNAME}?start=claim_${taskToken}`;
@@ -169,7 +183,7 @@
             statusEl.style.color = "#00ffaa";
             statusEl.textContent = "✅ Human Verified by Cloudflare!";
             btn.disabled = false;
-            btn.textContent = "Get Link 👉";
+            btn.textContent = "Continue to Link 👉";
         }
 
         function onVerifyExpired() {
