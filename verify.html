@@ -3,111 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Safe Secure Portal — Unlocking Link</title>
+  <title>Safe Secure Portal — Unlocking Link (Step 2/2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #09090B;
-      --surface: #111115;
+      --card: #141419;
       --gold: #D4AF37;
       --gold-light: #F3E5AB;
       --gold-dim: rgba(212, 175, 55, 0.24);
       --text: #FAF8F5;
       --muted: #9A958C;
+      --emerald: #34D399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
+    body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 65%),
-        radial-gradient(circle at 15% 90%, rgba(212, 175, 55, 0.06), transparent 50%);
+      background-image: radial-gradient(ellipse 85% 40% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 65%);
       color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    .top-ad-buffer {
-      width: 100%;
-      min-height: 64px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 13px 18px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 8px 16px;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
     }
 
-    .gateway-wrap {
-      width: 100%;
-      max-width: 450px;
-      margin: 0 auto;
-      padding: 16px;
-      animation: fadeRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold-light);
     }
 
-    @keyframes fadeRise {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .luxury-card {
-      background: linear-gradient(180deg, rgba(23, 23, 29, 0.92) 0%, rgba(14, 14, 18, 0.96) 100%);
-      border: 1px solid var(--gold-dim);
-      border-radius: 22px;
-      padding: 32px 24px 28px;
-      text-align: center;
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(243, 229, 171, 0.16);
-      backdrop-filter: blur(18px);
-    }
-
-    .step-tag {
+    .step-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      padding: 5px 12px;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 10px;
       border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 14px;
+    }
+
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .ad-slot {
+      width: 100%;
+      min-height: 95px;
+      margin: 18px 0;
+      background: rgba(20, 20, 25, 0.65);
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ad-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6B6860;
+    }
+
+    .timer-box {
+      background: linear-gradient(180deg, #17171D 0%, #101014 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 30px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
       margin-bottom: 8px;
       background: linear-gradient(135deg, #FFFFFF 15%, var(--gold-light) 65%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 22px;
-    }
-
-    .chrono-ring {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 18px;
+    .chrono {
+      width: 76px;
+      height: 76px;
+      margin: 14px auto;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
       border: 2px solid var(--gold);
       display: flex;
       align-items: center;
@@ -116,16 +122,17 @@
       font-size: 26px;
       font-weight: 700;
       color: var(--gold-light);
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.2);
     }
 
     .track {
       width: 100%;
+      max-width: 340px;
       height: 6px;
-      background: rgba(255, 255, 255, 0.06);
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 22px;
     }
 
     .track-fill {
@@ -135,68 +142,91 @@
       transition: width 0.3s linear;
     }
 
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #09090B;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin: 20px 0;
+    }
+
+    .article-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .article-card p {
+      font-size: 14px;
+      color: #C7C2B8;
+      margin-bottom: 12px;
+    }
+
+    .bottom-gate {
+      background: linear-gradient(180deg, #18181F 0%, #101014 100%);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
     .gold-btn {
       width: 100%;
-      min-height: 48px;
-      padding: 14px 20px;
+      min-height: 50px;
+      padding: 14px 22px;
       border: none;
       border-radius: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B58E22 100%);
       color: #09090B;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25);
-      transition: transform 0.18s ease, opacity 0.2s ease;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
     }
 
     .gold-btn:disabled {
-      background: #1C1C22;
+      background: #1E1E24;
       color: #6B6860;
       box-shadow: none;
-      border: 1px solid rgba(255, 255, 255, 0.06);
       cursor: not-allowed;
     }
 
-    .promo-dock {
-      width: 100%;
-      max-width: 450px;
-      margin: 14px auto 20px;
-      padding: 0 16px;
-    }
-
     .promo-banner {
+      margin-top: 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       text-decoration: none;
-      background: linear-gradient(135deg, #141419 0%, #0D0D11 100%);
+      background: #121217;
       border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 14px;
-      padding: 13px 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      padding: 14px 16px;
     }
 
-    .promo-meta strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 2px;
-    }
-
-    .promo-meta span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
+    .promo-banner strong { display: block; font-size: 13px; color: var(--gold-light); }
+    .promo-banner span { display: block; font-size: 11.5px; color: var(--muted); }
     .promo-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: #09090B;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       padding: 7px 12px;
@@ -206,34 +236,89 @@
   </style>
 </head>
 <body>
-  <div class="top-ad-buffer"></div>
 
-  <main class="gateway-wrap">
-    <section class="luxury-card">
-      <div class="step-tag">Step 02 / 02 • Finalizing</div>
-      <h1 id="pageTitle">Preparing Your Link</h1>
-      <p class="subtitle" id="subText">Please hold for 5 seconds while we prepare your secure redirect.</p>
+  <header class="topbar">
+    <div class="brand">✦ SafeSecure Portal</div>
+    <div class="step-badge">STEP 2 OF 2 • FINAL</div>
+  </header>
 
-      <div class="chrono-ring" id="timerNum">5</div>
+  <main class="page-wrap">
+    <!-- AD SLOT 1 -->
+    <div class="ad-slot">
+      <span class="ad-label">Advertisement • Sponsored</span>
+    </div>
+
+    <!-- TOP COUNTDOWN BOX -->
+    <section class="timer-box">
+      <h1 id="pageTitle">Generating Your Secure Link</h1>
+      <p id="subText" style="font-size:13.5px; color:var(--muted);">
+        Please wait 8 seconds, then scroll down to the bottom and click <strong>Get Link</strong>.
+      </p>
+
+      <div class="chrono" id="timerNum">8</div>
       <div class="track">
         <div class="track-fill" id="progressBar"></div>
       </div>
 
+      <a href="#getLinkSection" class="scroll-hint" id="scrollHint" style="display:none;">
+        ↓ Link Ready! Scroll Down & Click Get Link ↓
+      </a>
+    </section>
+
+    <!-- AD SLOT 2 -->
+    <div class="ad-slot">
+      <span class="ad-label">Advertisement • Partner Network</span>
+    </div>
+
+    <!-- LONG SCROLL CONTENT -->
+    <article class="article-card">
+      <h2>Cloud Storage & Direct Bot Delivery</h2>
+      <p>
+        Once your session timer finishes, clicking the <strong>Get Link</strong> button below will route your browser directly to the verified Telegram file bot or cloud mirror without storing any personal browsing logs.
+      </p>
+      <p>
+        If Telegram does not launch automatically on your mobile browser, tap the open prompt or copy the destination URL from your browser address bar.
+      </p>
+    </article>
+
+    <!-- AD SLOT 3 -->
+    <div class="ad-slot">
+      <span class="ad-label">Advertisement • Recommended</span>
+    </div>
+
+    <article class="article-card">
+      <h2>Need a Custom Website or Link Portal?</h2>
+      <p>
+        PrimeXWeb builds high-speed static websites, landing pages, and custom portals hosted on global edge networks with zero recurring monthly hosting charges.
+      </p>
+    </article>
+
+    <!-- AD SLOT 4 -->
+    <div class="ad-slot">
+      <span class="ad-label">Advertisement • Sponsored Link</span>
+    </div>
+
+    <!-- BOTTOM GET LINK SECTION -->
+    <section class="bottom-gate" id="getLinkSection">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--emerald); margin-bottom:8px;">
+        VERIFICATION COMPLETE
+      </div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold-light); margin-bottom:14px;">
+        Your Destination Link Is Unlocked
+      </h2>
       <button id="getLinkBtn" class="gold-btn" disabled onclick="openDestination()">
-        Please Wait (5s)...
+        Please Wait (8s)...
       </button>
     </section>
-  </main>
 
-  <footer class="promo-dock">
     <a class="promo-banner" href="https://primexweb.pages.dev" target="_blank" rel="noopener">
-      <div class="promo-meta">
-        <strong>✦ PrimeXWeb — Websites From ₹499</strong>
-        <span>Bespoke Web Design • Zero Monthly Hosting Fee</span>
+      <div>
+        <strong>✦ PrimeXWeb — Custom Websites From ₹499</strong>
+        <span>Fast Portfolio, Business & Bio Sites • Zero Monthly Fee</span>
       </div>
-      <span class="promo-pill">VIEW →</span>
+      <span class="promo-pill">EXPLORE →</span>
     </a>
-  </footer>
+  </main>
 
   <script>
     if ('serviceWorker' in navigator) {
@@ -250,6 +335,7 @@
     const getLinkBtn = document.getElementById('getLinkBtn');
     const pageTitle = document.getElementById('pageTitle');
     const subText = document.getElementById('subText');
+    const scrollHint = document.getElementById('scrollHint');
 
     async function resolveShortLink() {
       if (!shortId) return;
@@ -270,8 +356,8 @@
 
     resolveShortLink();
 
-    let seconds = 5;
-    const total = 5;
+    let seconds = 8;
+    const total = 8;
     const interval = setInterval(() => {
       seconds--;
       const pct = ((total - seconds) / total) * 100;
@@ -282,9 +368,9 @@
         clearInterval(interval);
         if (finalDestination) {
           getLinkBtn.disabled = false;
-          getLinkBtn.textContent = "Get Destination Link →";
-          subText.textContent = "Link unlocked. Redirecting automatically...";
-          setTimeout(openDestination, 800);
+          getLinkBtn.textContent = "Get Link Now →";
+          subText.textContent = "Link unlocked! Scroll down to the bottom and click Get Link.";
+          scrollHint.style.display = "inline-flex";
         } else {
           getLinkBtn.textContent = "Destination Unavailable";
         }
@@ -300,4 +386,5 @@
     }
   </script>
 </body>
-</html>
+  </html>
+  
