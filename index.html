@@ -1,282 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Link Gateway</title>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, -apple-system, sans-serif; }
-        body {
-            background-color: #030308; color: #ffffff; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; min-height: 100vh; padding: 20px;
-            overflow-x: hidden; overflow-y: auto; position: relative;
-        }
-        .liquid-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; filter: blur(65px); opacity: 0.75; pointer-events: none; }
-        .blob { position: absolute; border-radius: 50%; animation: liquidMove 12s infinite alternate ease-in-out; }
-        .blob-1 { width: 340px; height: 340px; background: radial-gradient(circle, #00f3ff, #0066ff); top: -8%; left: -8%; }
-        .blob-2 { width: 360px; height: 360px; background: radial-gradient(circle, #ff007f, #7a00ff); bottom: -10%; right: -8%; animation-delay: -4s; }
-        .blob-3 { width: 260px; height: 260px; background: radial-gradient(circle, #00ffaa, #00b8ff); top: 45%; left: 50%; transform: translate(-50%, -50%); animation-duration: 9s; }
-        @keyframes liquidMove {
-            0% { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; }
-            50% { transform: translate(35px, -30px) scale(1.15) rotate(120deg); border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%; }
-            100% { transform: translate(-25px, 25px) scale(0.95) rotate(240deg); border-radius: 38% 62% 52% 48% / 42% 55% 45% 58%; }
-        }
-        .neon-wrapper {
-            position: relative; z-index: 1; width: 100%; max-width: 440px; padding: 2.5px;
-            border-radius: 22px; overflow: hidden; box-shadow: 0 0 35px rgba(0, 243, 255, 0.25), 0 0 65px rgba(255, 0, 127, 0.18);
-        }
-        .neon-wrapper::before {
-            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: conic-gradient(from 0deg, #00f3ff, #ff007f, #7a00ff, #00ffaa, #00f3ff);
-            animation: spinBorder 4.5s linear infinite; z-index: -1;
-        }
-        @keyframes spinBorder { 100% { transform: rotate(360deg); } }
-        .card {
-            background: rgba(10, 10, 18, 0.88); backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px); border-radius: 20px; padding: 32px 24px; width: 100%; text-align: center;
-        }
-        .badge {
-            display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-            letter-spacing: 1px; text-transform: uppercase; color: #00f3ff; background: rgba(0, 243, 255, 0.1);
-            border: 1px solid rgba(0, 243, 255, 0.35); margin-bottom: 14px;
-        }
-        h2 {
-            background: linear-gradient(90deg, #00f3ff, #ffffff, #ff4da6);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; font-size: 1.55rem; font-weight: 800;
-        }
-        p { color: #b4b8d0; font-size: 0.93rem; margin-bottom: 20px; line-height: 1.55; }
-        input {
-            width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.25);
-            background: rgba(5, 5, 12, 0.85); color: #fff; font-size: 0.95rem; margin-bottom: 14px; outline: none;
-        }
-        button {
-            width: 100%; padding: 15px; border: none; border-radius: 12px;
-            background: linear-gradient(270deg, #00f3ff, #0077ff, #ff007f, #00f3ff);
-            background-size: 300% 300%; animation: liquidBtn 4s ease infinite; color: #ffffff;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); font-weight: 800; font-size: 1.02rem; cursor: pointer;
-            box-shadow: 0 0 22px rgba(0, 243, 255, 0.45); transition: transform 0.2s;
-        }
-        button:disabled { background: rgba(35, 35, 52, 0.8); animation: none; color: #7b8098; box-shadow: none; cursor: not-allowed; }
-        @keyframes liquidBtn { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .result-box { margin-top: 18px; display: none; background: rgba(5, 5, 12, 0.8); padding: 14px; border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.35); }
-        .copy-btn { margin-top: 8px; background: rgba(0, 243, 255, 0.14); animation: none; color: #00f3ff; border: 1px solid rgba(0, 243, 255, 0.45); box-shadow: none; }
-        .cf-box { display: flex; justify-content: center; margin: 14px 0 20px; min-height: 65px; }
-        .status-pill { font-size: 0.82rem; font-weight: 700; color: #00f3ff; margin-bottom: 14px; }
-        .hidden { display: none; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Safe Secure Portal — Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #111115;
+      --surface-elevated: #17171D;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dim: rgba(212, 175, 55, 0.22);
+      --gold-glow: rgba(212, 175, 55, 0.12);
+      --text: #FAF8F5;
+      --muted: #9A958C;
+      --emerald: #34D399;
+    }
 
-        /* Bottom PrimeXWeb Promo Banner */
-        .primex-bottom-banner {
-            position: relative; z-index: 1; width: 100%; max-width: 440px;
-            margin-top: 14px; padding: 12px 16px; border-radius: 16px;
-            background: rgba(14, 13, 18, 0.92); backdrop-filter: blur(16px);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            text-decoration: none; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .primex-bottom-banner:hover {
-            transform: translateY(-2px); border-color: #f3c65f;
-        }
-        .px-info { text-align: left; }
-        .px-tag {
-            display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.8px;
-            text-transform: uppercase; color: #f3c65f; margin-bottom: 3px;
-        }
-        .px-title { font-size: 0.86rem; font-weight: 700; color: #ffffff; line-height: 1.3; }
-        .px-sub { font-size: 0.74rem; color: #b4b8d0; margin-top: 2px; }
-        .px-cta {
-            flex-shrink: 0; padding: 8px 13px; border-radius: 10px;
-            background: linear-gradient(135deg, #d4af37, #f3c65f);
-            color: #0b0a0e; font-size: 0.76rem; font-weight: 800; white-space: nowrap;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 65%),
+        radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.06), transparent 50%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Subtle Editorial Grain Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 50;
+    }
+
+    .top-ad-buffer {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+    }
+
+    .gateway-wrap {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      padding: 16px;
+      animation: fadeRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .luxury-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(23, 23, 29, 0.92) 0%, rgba(14, 14, 18, 0.96) 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(243, 229, 171, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .gold-crest {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.15);
+    }
+
+    .step-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #FFFFFF 15%, var(--gold-light) 65%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 34ch;
+      margin: 0 auto 22px;
+    }
+
+    .turnstile-box {
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: 14px;
+      padding: 14px 10px;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .gold-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B58E22 100%);
+      color: #09090B;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .gold-btn:disabled {
+      background: #1C1C22;
+      color: #6B6860;
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: not-allowed;
+    }
+
+    .gold-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.35);
+    }
+
+    .status-line {
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Bottom PrimeXWeb Luxury Banner (Safely separated from top mobile ads) */
+    .promo-dock {
+      width: 100%;
+      max-width: 450px;
+      margin: 14px auto 20px;
+      padding: 0 16px;
+    }
+
+    .promo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #141419 0%, #0D0D11 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.2s ease;
+    }
+
+    .promo-banner:hover {
+      border-color: var(--gold);
+    }
+
+    .promo-meta strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .promo-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .promo-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #09090B;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gateway-wrap { animation: none; }
+    }
+  </style>
 </head>
 <body>
-    <div class="liquid-bg">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+  <div class="top-ad-buffer" id="topAdBuffer"></div>
 
-    <div class="neon-wrapper">
-        <div class="card" id="generatorView">
-            <span class="badge">PrimeX Hub</span>
-            <h2>🔗 VPLink + Portal Wrapper</h2>
-            <p>Koi bhi link paste karein — yeh VPLink se shorten karke aapke domain mein wrap kar dega.</p>
-            <input type="url" id="targetUrl" placeholder="https://t.me/... ya koi bhi direct link" required>
-            <button id="genBtn" onclick="generateLink()">Shorten with VPLink & Wrap</button>
-            <div class="result-box" id="resultBox">
-                <small style="color:#00f3ff;display:block;margin-bottom:6px;font-weight:700;">✅ Ready (Apna Domain → VPLink):</small>
-                <input type="text" id="generatedLink" readonly>
-                <button class="copy-btn" onclick="copyLink()">Copy Final Link</button>
-            </div>
-        </div>
+  <main class="gateway-wrap">
+    <section class="luxury-card">
+      <div class="gold-crest" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
 
-        <div class="card hidden" id="verifyView">
-            <span class="badge" id="verifyBadge">🛡️ Secure Bot Protection</span>
-            <h2 id="verifyTitle">Verify You Are Human</h2>
-            <p id="verifyDesc">Aapka link secure gateway se protect hai. Neeche security check complete hone dein:</p>
-            <div class="cf-box" id="cfBox">
-                <div class="cf-turnstile"
-                     data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
-                     data-theme="dark"
-                     data-callback="onHumanVerified"
-                     data-expired-callback="onVerifyExpired">
-                </div>
-            </div>
-            <div class="status-pill" id="verifyStatus">⏳ Checking browser security...</div>
-            <button id="continueBtn" disabled onclick="proceedToLink()">Waiting for Verification...</button>
-        </div>
-    </div>
+      <div class="step-tag">Step 01 / 02 • Security Check</div>
+      <h1>Verify Your Access</h1>
+      <p class="subtitle">Complete the automated security check below to unlock your verified destination link.</p>
 
-    <!-- Bottom PrimeXWeb Banner (Below Main Card, Away From Top Monetag Ads) -->
-    <a href="https://primexweb.pages.dev" target="_blank" rel="noopener noreferrer" class="primex-bottom-banner">
-        <div class="px-info">
-            <div class="px-tag">✦ PrimeXWeb Studio</div>
-            <div class="px-title">Want a Website Like This?</div>
-            <div class="px-sub">Custom sites from ₹499 • Zero monthly fee</div>
-        </div>
-        <span class="px-cta">Explore ↗</span>
+      <div class="turnstile-box">
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
+             data-theme="dark"
+             data-callback="onTurnstileSuccess"></div>
+      </div>
+
+      <button id="continueBtn" class="gold-btn" disabled onclick="goToVerify()">
+        Awaiting Verification...
+      </button>
+
+      <div class="status-line" id="statusMsg">Initializing encrypted session...</div>
+    </section>
+  </main>
+
+  <footer class="promo-dock">
+    <a class="promo-banner" href="https://primexweb.pages.dev" target="_blank" rel="noopener">
+      <div class="promo-meta">
+        <strong>✦ PrimeXWeb — Websites From ₹499</strong>
+        <span>Bespoke Web Design • Zero Monthly Hosting Fee</span>
+      </div>
+      <span class="promo-pill">VIEW →</span>
     </a>
+  </footer>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const BOT_USERNAME = params.get('bot') || "PrimeXRewardsBot";
-        const VPLINK_API = "96666f5d096581a7d44abd0e08716d3e261286ac";
-        const taskToken = params.get('token');
-        const claimToken = params.get('claim');
-        const urlParam = params.get('url');
-        const goParam = params.get('go');
-        let finalDestination = "";
-        let isVerified = false;
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
 
-        function loadAdScripts() {
-            (function(s){s.dataset.zone='12401942';s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+    const params = new URLSearchParams(window.location.search);
+    const shortId = params.get('id');
+    const rawUrl = params.get('url');
+    const btn = document.getElementById('continueBtn');
+    const statusMsg = document.getElementById('statusMsg');
 
-            var s2 = document.createElement('script');
-            s2.src = "https://quge5.com/88/tag.min.js";
-            s2.setAttribute("data-zone", "319130");
-            s2.async = true;
-            s2.setAttribute("data-cfasync", "false");
-            document.body.appendChild(s2);
+    if (!shortId && !rawUrl) {
+      statusMsg.textContent = "ERROR: Missing destination parameter.";
+      statusMsg.style.color = "#F87171";
+    }
 
-            (function(s){s.dataset.zone='12366363';s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
-        }
+    function onTurnstileSuccess(token) {
+      if (!shortId && !rawUrl) return;
+      btn.disabled = false;
+      btn.textContent = "Continue to Final Step →";
+      statusMsg.textContent = "VERIFIED • Advancing to Step 02...";
+      statusMsg.style.color = "#34D399";
+      setTimeout(goToVerify, 850);
+    }
 
-        if (taskToken || claimToken || urlParam || goParam) {
-            document.getElementById('generatorView').classList.add('hidden');
-            document.getElementById('verifyView').classList.remove('hidden');
-            loadAdScripts();
-
-            if (claimToken) {
-                document.getElementById('verifyBadge').textContent = "🛡️ Final Anti-Bypass Gate";
-                document.getElementById('verifyTitle').textContent = "Final Reward Unlock Check";
-                document.getElementById('verifyDesc').textContent = "VPLink step complete! Final Turnstile check pass karke apna reward unlock karein:";
-                finalDestination = `https://t.me/${BOT_USERNAME}?start=claim_${encodeURIComponent(claimToken)}`;
-            } else if (!taskToken) {
-                try {
-                    if (urlParam) {
-                        const decodedParam = decodeURIComponent(urlParam);
-                        if (decodedParam.startsWith('http://') || decodedParam.startsWith('https://')) {
-                            finalDestination = decodedParam;
-                        } else {
-                            finalDestination = atob(decodedParam);
-                        }
-                    } else {
-                        const reversed = decodeURIComponent(goParam).split('').reverse().join('');
-                        finalDestination = atob(reversed);
-                    }
-                } catch (e) {
-                    document.getElementById('verifyView').innerHTML = "<h2>❌ Invalid Link</h2><p>Yeh link galat ya corrupt hai.</p>";
-                }
-            }
-        }
-
-        function onHumanVerified(cfToken) {
-            const statusEl = document.getElementById('verifyStatus');
-            const btn = document.getElementById('continueBtn');
-
-            if (claimToken) {
-                isVerified = true;
-                statusEl.style.color = "#00ffaa";
-                statusEl.textContent = "✅ All Gates Passed! Bot mein jakar Reward unlock karein:";
-                btn.disabled = false;
-                btn.textContent = "Unlock Reward in Bot 🎁";
-                return;
-            }
-
-            if (taskToken) {
-                isVerified = true;
-                finalDestination = `https://t.me/${BOT_USERNAME}?start=claim_${taskToken}`;
-                statusEl.style.color = "#00ffaa";
-                statusEl.textContent = "✅ Human Verified! Bot mein jakar Coins claim karein:";
-                btn.disabled = false;
-                btn.textContent = "Claim Coins in Bot 👉";
-                return;
-            }
-
-            isVerified = true;
-            statusEl.style.color = "#00ffaa";
-            statusEl.textContent = "✅ Human Verified by Cloudflare!";
-            btn.disabled = false;
-            btn.textContent = "Continue to Link 👉";
-        }
-
-        function onVerifyExpired() {
-            isVerified = false;
-            document.getElementById('verifyStatus').style.color = "#ff4da6";
-            document.getElementById('verifyStatus').textContent = "⚠️ Verification expired, please check again.";
-            const btn = document.getElementById('continueBtn');
-            btn.disabled = true;
-            btn.textContent = "Waiting for Verification...";
-        }
-
-        function proceedToLink() {
-            if (isVerified && finalDestination) {
-                window.location.href = finalDestination;
-            }
-        }
-
-        async function generateLink() {
-            const urlInput = document.getElementById('targetUrl').value.trim();
-            const genBtn = document.getElementById('genBtn');
-
-            if (!urlInput || !urlInput.startsWith('http')) {
-                alert("Please valid link daalein (https:// ke saath)");
-                return;
-            }
-
-            genBtn.disabled = true;
-            genBtn.textContent = "⏳ VPLink se shorten ho raha hai...";
-
-            let vpShortUrl = `https://vplink.in/st?api=${VPLINK_API}&url=${encodeURIComponent(urlInput)}`;
-            try {
-                const apiUrl = `https://vplink.in/api?api=${VPLINK_API}&url=${encodeURIComponent(urlInput)}`;
-                const res = await fetch(apiUrl);
-                const data = await res.json();
-                if (data && data.status === "success" && data.shortenedUrl) {
-                    vpShortUrl = data.shortenedUrl;
-                }
-            } catch (e) {}
-
-            const encodedVp = encodeURIComponent(btoa(vpShortUrl));
-            const baseUrl = window.location.origin + window.location.pathname;
-            const customLink = `${baseUrl}?url=${encodedVp}`;
-
-            document.getElementById('generatedLink').value = customLink;
-            document.getElementById('resultBox').style.display = 'block';
-            genBtn.disabled = false;
-            genBtn.textContent = "Shorten with VPLink & Wrap";
-        }
-
-        function copyLink() {
-            const copyText = document.getElementById('generatedLink');
-            copyText.select();
-            copyText.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(copyText.value);
-            alert("Copied!");
-        }
-    </script>
+    function goToVerify() {
+      const next = new URL('/verify.html', window.location.origin);
+      if (shortId) next.searchParams.set('id', shortId);
+      if (rawUrl) next.searchParams.set('url', rawUrl);
+      next.searchParams.set('v', '1');
+      window.location.href = next.toString();
+    }
+  </script>
 </body>
-</html>
+    </html>
+    
