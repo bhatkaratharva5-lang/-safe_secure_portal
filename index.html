@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Safe Secure Portal — Verification</title>
+  <title>Safe Secure Portal — Cloud Security & Link Verification (Step 1/2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root {
       --bg: #09090B;
       --surface: #111115;
-      --surface-elevated: #17171D;
+      --card: #141419;
       --gold: #D4AF37;
       --gold-light: #F3E5AB;
-      --gold-dim: rgba(212, 175, 55, 0.22);
-      --gold-glow: rgba(212, 175, 55, 0.12);
+      --gold-dim: rgba(212, 175, 55, 0.24);
       --text: #FAF8F5;
       --muted: #9A958C;
       --emerald: #34D399;
@@ -24,260 +23,342 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
+    html { scroll-behavior: smooth; }
+
+    body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 65%),
-        radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.06), transparent 50%);
+      background-image: radial-gradient(ellipse 85% 40% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 65%);
       color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header like URLKing / LiteShort */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 13px 18px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
+      backdrop-filter: blur(12px);
     }
 
-    /* Subtle Editorial Grain Overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      z-index: 50;
-    }
-
-    .top-ad-buffer {
-      width: 100%;
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 16px;
-    }
-
-    .gateway-wrap {
-      width: 100%;
-      max-width: 450px;
-      margin: 0 auto;
-      padding: 16px;
-      animation: fadeRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes fadeRise {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .luxury-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(23, 23, 29, 0.92) 0%, rgba(14, 14, 18, 0.96) 100%);
-      border: 1px solid var(--gold-dim);
-      border-radius: 22px;
-      padding: 32px 24px 28px;
-      text-align: center;
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(243, 229, 171, 0.16);
-      backdrop-filter: blur(18px);
-    }
-
-    .gold-crest {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.04));
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
       color: var(--gold-light);
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.15);
     }
 
-    .step-tag {
+    .step-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       color: var(--gold);
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      padding: 5px 12px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 4px 10px;
       border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 14px;
+    }
+
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    /* Multi-Ad Container Slots */
+    .ad-slot {
+      width: 100%;
+      min-height: 95px;
+      margin: 18px 0;
+      background: rgba(20, 20, 25, 0.65);
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ad-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6B6860;
+      margin-bottom: 4px;
+    }
+
+    /* Hero Verification Box (Top of Page) */
+    .hero-box {
+      background: linear-gradient(180deg, #17171D 0%, #101014 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 32px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.15;
       margin-bottom: 10px;
       background: linear-gradient(135deg, #FFFFFF 15%, var(--gold-light) 65%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
+    .hero-sub {
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.55;
-      max-width: 34ch;
-      margin: 0 auto 22px;
+      max-width: 44ch;
+      margin: 0 auto 18px;
     }
 
-    .turnstile-box {
-      background: rgba(9, 9, 11, 0.65);
-      border: 1px solid rgba(212, 175, 55, 0.14);
-      border-radius: 14px;
-      padding: 14px 10px;
-      min-height: 86px;
+    .turnstile-wrap {
       display: flex;
-      align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      align-items: center;
+      min-height: 75px;
+      margin: 14px 0;
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    /* Long Editorial Article Sections (Forces Natural Scroll like LiteShort / GPLinks) */
+    .article-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin: 20px 0;
+    }
+
+    .article-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .article-card p {
+      font-size: 14px;
+      color: #C7C2B8;
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .feature-list li {
+      background: #0D0D11;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .feature-list strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Bottom Action Box (Unlocked after Turnstile + Scroll) */
+    .bottom-gate {
+      background: linear-gradient(180deg, #18181F 0%, #101014 100%);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-top: 24px;
+      box-shadow: 0 20px 45px rgba(212, 175, 55, 0.12);
     }
 
     .gold-btn {
       width: 100%;
-      min-height: 48px;
-      padding: 14px 20px;
+      min-height: 50px;
+      padding: 14px 22px;
       border: none;
       border-radius: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.02em;
       cursor: pointer;
       background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B58E22 100%);
       color: #09090B;
       box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     .gold-btn:disabled {
-      background: #1C1C22;
+      background: #1E1E24;
       color: #6B6860;
       box-shadow: none;
-      border: 1px solid rgba(255, 255, 255, 0.06);
       cursor: not-allowed;
     }
 
-    .gold-btn:not(:disabled):hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.35);
-    }
-
-    .status-line {
-      margin-top: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Bottom PrimeXWeb Luxury Banner (Safely separated from top mobile ads) */
-    .promo-dock {
-      width: 100%;
-      max-width: 450px;
-      margin: 14px auto 20px;
-      padding: 0 16px;
-    }
-
+    /* PrimeXWeb Promo Banner */
     .promo-banner {
+      margin-top: 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       text-decoration: none;
-      background: linear-gradient(135deg, #141419 0%, #0D0D11 100%);
+      background: #121217;
       border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 14px;
-      padding: 13px 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      transition: border-color 0.2s ease;
+      padding: 14px 16px;
     }
 
-    .promo-banner:hover {
-      border-color: var(--gold);
-    }
-
-    .promo-meta strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 2px;
-    }
-
-    .promo-meta span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
+    .promo-banner strong { display: block; font-size: 13px; color: var(--gold-light); }
+    .promo-banner span { display: block; font-size: 11.5px; color: var(--muted); }
     .promo-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: #09090B;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       padding: 7px 12px;
       border-radius: 8px;
       white-space: nowrap;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .gateway-wrap { animation: none; }
-    }
   </style>
 </head>
 <body>
-  <div class="top-ad-buffer" id="topAdBuffer"></div>
 
-  <main class="gateway-wrap">
-    <section class="luxury-card">
-      <div class="gold-crest" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-      </div>
+  <header class="topbar">
+    <div class="brand">✦ SafeSecure Portal</div>
+    <div class="step-badge">STEP 1 OF 2</div>
+  </header>
 
-      <div class="step-tag">Step 01 / 02 • Security Check</div>
-      <h1>Verify Your Access</h1>
-      <p class="subtitle">Complete the automated security check below to unlock your verified destination link.</p>
+  <main class="page-wrap">
+    <!-- AD SLOT 1 (Top Banner) -->
+    <div class="ad-slot" id="adSlot1">
+      <span class="ad-label">Advertisement • Sponsored</span>
+      <!-- Paste Banner / Native Ad Tag Here If Available -->
+    </div>
 
-      <div class="turnstile-box">
+    <!-- TOP SECURITY VERIFICATION CARD -->
+    <section class="hero-box">
+      <h1>Human Security Verification</h1>
+      <p class="hero-sub">Complete the verification check below, then scroll down to the bottom of the page to click <strong>Continue</strong>.</p>
+
+      <div class="turnstile-wrap">
         <div class="cf-turnstile"
              data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
              data-theme="dark"
              data-callback="onTurnstileSuccess"></div>
       </div>
 
-      <button id="continueBtn" class="gold-btn" disabled onclick="goToVerify()">
-        Awaiting Verification...
-      </button>
-
-      <div class="status-line" id="statusMsg">Initializing encrypted session...</div>
-    </section>
-  </main>
-
-  <footer class="promo-dock">
-    <a class="promo-banner" href="https://primexweb.pages.dev" target="_blank" rel="noopener">
-      <div class="promo-meta">
-        <strong>✦ PrimeXWeb — Websites From ₹499</strong>
-        <span>Bespoke Web Design • Zero Monthly Hosting Fee</span>
+      <div id="topStatus" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A958C;">
+        Status: Waiting for security check...
       </div>
-      <span class="promo-pill">VIEW →</span>
+
+      <a href="#continueSection" class="scroll-hint" id="scrollHint" style="display:none;">
+        ↓ Verified! Scroll Down & Click Continue ↓
+      </a>
+    </section>
+
+    <!-- AD SLOT 2 (Mid-Page Ad) -->
+    <div class="ad-slot" id="adSlot2">
+      <span class="ad-label">Advertisement • Partner Network</span>
+    </div>
+
+    <!-- EDITORIAL BLOG CONTENT (Creates Genuine Long-Scroll Page like URLKing/LiteShort) -->
+    <article class="article-card">
+      <h2>How Encrypted Link Gateways Protect End Users</h2>
+      <p>
+        Modern file distribution and cloud redirect portals face constant automated scraping, bot floods, and malicious link injection. A multi-stage verification gateway ensures that only genuine human visitors reach the destination server.
+      </p>
+      <p>
+        By pairing cryptographic browser challenges with timed session tokens, destination servers stay fast, responsive, and protected against bandwidth abuse.
+      </p>
+
+      <ul class="feature-list">
+        <li>
+          <strong>1. Automated Bot Mitigation</strong>
+          Edge-level challenge tokens filter automated crawlers before any destination URL is resolved.
+        </li>
+        <li>
+          <strong>2. Zero-Tamper Redirect Routing</strong>
+          Destination links are validated server-side so users never land on spoofed or broken mirrors.
+        </li>
+        <li>
+          <strong>3. High-Speed Edge Delivery</strong>
+          Hosted on global anycast edge nodes for instant page loads even on mobile data connections.
+        </li>
+      </ul>
+    </article>
+
+    <!-- AD SLOT 3 (In-Article Ad) -->
+    <div class="ad-slot" id="adSlot3">
+      <span class="ad-label">Advertisement • Recommended</span>
+    </div>
+
+    <article class="article-card">
+      <h2>Best Practices for Safe File Downloads on Android</h2>
+      <p>
+        Always verify the source channel before installing any Android package. Keep your browser updated, ensure sufficient free storage space, and avoid clicking misleading pop-up overlays on third-party mirrors.
+      </p>
+      <p>
+        Once you complete Step 1 below, you will advance to the final 8-second link generation stage where your direct download URL is unlocked automatically.
+      </p>
+    </article>
+
+    <!-- AD SLOT 4 (Above Bottom Button) -->
+    <div class="ad-slot" id="adSlot4">
+      <span class="ad-label">Advertisement • Sponsored Link</span>
+    </div>
+
+    <!-- BOTTOM CONTINUE SECTION -->
+    <section class="bottom-gate" id="continueSection">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold); margin-bottom:8px;">
+        DESTINATION READY FOR STEP 2
+      </div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold-light); margin-bottom:14px;">
+        Proceed to Final Link Unlock
+      </h2>
+      <button id="continueBtn" class="gold-btn" disabled onclick="goToVerify()">
+        Complete Security Check Above First ↑
+      </button>
+    </section>
+
+    <!-- PrimeXWeb Footer Promo -->
+    <a class="promo-banner" href="https://primexweb.pages.dev" target="_blank" rel="noopener">
+      <div>
+        <strong>✦ PrimeXWeb — Custom Websites From ₹499</strong>
+        <span>Fast Portfolio, Business & Bio Sites • Zero Monthly Fee</span>
+      </div>
+      <span class="promo-pill">EXPLORE →</span>
     </a>
-  </footer>
+  </main>
 
   <script>
     if ('serviceWorker' in navigator) {
@@ -288,20 +369,21 @@
     const shortId = params.get('id');
     const rawUrl = params.get('url');
     const btn = document.getElementById('continueBtn');
-    const statusMsg = document.getElementById('statusMsg');
+    const topStatus = document.getElementById('topStatus');
+    const scrollHint = document.getElementById('scrollHint');
 
     if (!shortId && !rawUrl) {
-      statusMsg.textContent = "ERROR: Missing destination parameter.";
-      statusMsg.style.color = "#F87171";
+      topStatus.textContent = "⚠️ No destination link found in URL.";
+      topStatus.style.color = "#F87171";
     }
 
     function onTurnstileSuccess(token) {
       if (!shortId && !rawUrl) return;
+      topStatus.textContent = "✅ Verified! Scroll down to click Continue.";
+      topStatus.style.color = "#34D399";
+      scrollHint.style.display = "inline-flex";
       btn.disabled = false;
-      btn.textContent = "Continue to Final Step →";
-      statusMsg.textContent = "VERIFIED • Advancing to Step 02...";
-      statusMsg.style.color = "#34D399";
-      setTimeout(goToVerify, 850);
+      btn.textContent = "Continue to Step 2 →";
     }
 
     function goToVerify() {
@@ -313,5 +395,4 @@
     }
   </script>
 </body>
-    </html>
-    
+</html>
