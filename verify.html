@@ -2,157 +2,301 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stage 1 Bot Security Check</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Safe Secure Portal — Unlocking Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body {
-      background: #04040a; color: #fff; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
-    }
-    .card {
-      background: #0e0e1a; border: 1px solid rgba(0, 243, 255, 0.35);
-      border-radius: 20px; padding: 24px; max-width: 390px; width: 100%;
-      text-align: center; box-shadow: 0 0 30px rgba(0, 243, 255, 0.12);
-    }
-    h2 { font-size: 1.25rem; color: #00f3ff; margin-bottom: 6px; }
-    p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 18px; }
-
-    .math-box {
-      background: #161628; border: 1px solid #262642; border-radius: 14px;
-      padding: 14px; margin-bottom: 16px;
-    }
-    .math-q { font-size: 1.35rem; font-weight: 800; color: #00ffaa; margin-bottom: 10px; }
-    input[type="number"] {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #00f3ff55;
-      background: #090912; color: #fff; font-size: 1.1rem; font-weight: 700;
-      text-align: center; outline: none;
-    }
-    input[type="number"]:focus { border-color: #00f3ff; }
-
-    .captcha-wrap {
-      display: flex; justify-content: center; margin: 14px 0; min-height: 78px;
+    :root {
+      --bg: #09090B;
+      --surface: #111115;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dim: rgba(212, 175, 55, 0.24);
+      --text: #FAF8F5;
+      --muted: #9A958C;
     }
 
-    button {
-      width: 100%; padding: 14px; border: none; border-radius: 12px;
-      font-weight: 800; font-size: 1rem; cursor: pointer; color: #000;
-      background: linear-gradient(90deg, #00f3ff, #00ffaa);
-      transition: opacity 0.2s;
-    }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .msg { margin-top: 12px; font-size: 0.85rem; font-weight: 600; min-height: 20px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Bottom PrimeXWeb Promo Banner */
-    .primex-bottom-banner {
-      width: 100%; max-width: 390px; margin-top: 14px; padding: 11px 14px;
-      border-radius: 15px; background: #0f0e16;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 65%),
+        radial-gradient(circle at 15% 90%, rgba(212, 175, 55, 0.06), transparent 50%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .px-info { text-align: left; }
-    .px-tag {
-      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.8px;
-      text-transform: uppercase; color: #f3c65f; margin-bottom: 2px;
+
+    .top-ad-buffer {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
     }
-    .px-title { font-size: 0.83rem; font-weight: 700; color: #ffffff; }
-    .px-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 1px; }
-    .px-cta {
-      flex-shrink: 0; padding: 7px 12px; border-radius: 9px;
-      background: linear-gradient(135deg, #d4af37, #f3c65f);
-      color: #0b0a0e; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+
+    .gateway-wrap {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      padding: 16px;
+      animation: fadeRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(23, 23, 29, 0.92) 0%, rgba(14, 14, 18, 0.96) 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(243, 229, 171, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .step-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #FFFFFF 15%, var(--gold-light) 65%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .chrono-ring {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold-light);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.2);
+    }
+
+    .track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #B58E22, #D4AF37, #F3E5AB);
+      transition: width 0.3s linear;
+    }
+
+    .gold-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B58E22 100%);
+      color: #09090B;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25);
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+
+    .gold-btn:disabled {
+      background: #1C1C22;
+      color: #6B6860;
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: not-allowed;
+    }
+
+    .promo-dock {
+      width: 100%;
+      max-width: 450px;
+      margin: 14px auto 20px;
+      padding: 0 16px;
+    }
+
+    .promo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #141419 0%, #0D0D11 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .promo-meta strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .promo-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .promo-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #09090B;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>🛡️ Stage 1: Human Security Check</h2>
-    <p>Solve the quick math calculation and hCaptcha to proceed to Stage 2.</p>
+  <div class="top-ad-buffer"></div>
 
-    <div class="math-box">
-      <div class="math-q" id="mathQuestion">Loading...</div>
-      <input type="number" id="mathInput" placeholder="Enter your answer" />
-    </div>
+  <main class="gateway-wrap">
+    <section class="luxury-card">
+      <div class="step-tag">Step 02 / 02 • Finalizing</div>
+      <h1 id="pageTitle">Preparing Your Link</h1>
+      <p class="subtitle" id="subText">Please hold for 5 seconds while we prepare your secure redirect.</p>
 
-    <div class="captcha-wrap">
-      <div class="h-captcha"
-           data-sitekey="e0dea8a2-d5a0-4cfc-ad38-c7469e9e3768"
-           data-theme="dark"
-           data-callback="onHcaptchaSuccess"
-           data-expired-callback="onHcaptchaExpired">
+      <div class="chrono-ring" id="timerNum">5</div>
+      <div class="track">
+        <div class="track-fill" id="progressBar"></div>
       </div>
-    </div>
 
-    <button id="verifyBtn" onclick="submitVerification()" disabled>Complete Captcha First</button>
-    <div class="msg" id="statusMsg"></div>
-  </div>
+      <button id="getLinkBtn" class="gold-btn" disabled onclick="openDestination()">
+        Please Wait (5s)...
+      </button>
+    </section>
+  </main>
 
-  <!-- Bottom PrimeXWeb Banner -->
-  <a href="https://primexweb.pages.dev" target="_blank" rel="noopener noreferrer" class="primex-bottom-banner">
-    <div class="px-info">
-      <div class="px-tag">✦ PrimeXWeb Studio</div>
-      <div class="px-title">Need a Custom Website?</div>
-      <div class="px-sub">Starts at ₹499 • Zero monthly fee</div>
-    </div>
-    <span class="px-cta">Visit ↗</span>
-  </a>
+  <footer class="promo-dock">
+    <a class="promo-banner" href="https://primexweb.pages.dev" target="_blank" rel="noopener">
+      <div class="promo-meta">
+        <strong>✦ PrimeXWeb — Websites From ₹499</strong>
+        <span>Bespoke Web Design • Zero Monthly Hosting Fee</span>
+      </div>
+      <span class="promo-pill">VIEW →</span>
+    </a>
+  </footer>
 
   <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) tg.expand();
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const BOT_USERNAME = urlParams.get("bot") || "PrimeXRewardsBot";
-    const verifyToken = urlParams.get("token") || "";
-
-    const num1 = Math.floor(Math.random() * 18) + 4;
-    const num2 = Math.floor(Math.random() * 14) + 3;
-    const correctAns = num1 + num2;
-    document.getElementById("mathQuestion").textContent = `${num1} + ${num2} = ?`;
-
-    let hcaptchaToken = "";
-    const btn = document.getElementById("verifyBtn");
-    const statusMsg = document.getElementById("statusMsg");
-
-    function onHcaptchaSuccess(token) {
-      hcaptchaToken = token;
-      btn.disabled = false;
-      btn.textContent = "✅ Verify & Continue to Stage 2";
-      statusMsg.style.color = "#00ffaa";
-      statusMsg.textContent = "Captcha solved! Enter math answer & click Verify.";
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 
-    function onHcaptchaExpired() {
-      hcaptchaToken = "";
-      btn.disabled = true;
-      btn.textContent = "Captcha Expired - Solve Again";
+    const params = new URLSearchParams(window.location.search);
+    const shortId = params.get('id');
+    const rawUrl = params.get('url');
+    let finalDestination = rawUrl || "";
+
+    const timerNum = document.getElementById('timerNum');
+    const progressBar = document.getElementById('progressBar');
+    const getLinkBtn = document.getElementById('getLinkBtn');
+    const pageTitle = document.getElementById('pageTitle');
+    const subText = document.getElementById('subText');
+
+    async function resolveShortLink() {
+      if (!shortId) return;
+      try {
+        const res = await fetch(`/api/resolve?id=${encodeURIComponent(shortId)}&count=1`);
+        const data = await res.json();
+        if (data.ok && data.url) {
+          finalDestination = data.url;
+          if (data.title) pageTitle.textContent = data.title;
+        } else {
+          subText.textContent = "Short link not found or expired.";
+          subText.style.color = "#F87171";
+        }
+      } catch (e) {
+        subText.textContent = "Network error resolving destination.";
+      }
     }
 
-    function submitVerification() {
-      const rawVal = document.getElementById("mathInput").value.trim();
-      const userAns = Number(rawVal);
+    resolveShortLink();
 
-      if (!hcaptchaToken) {
-        statusMsg.style.color = "#ff5577";
-        statusMsg.textContent = "❌ Please complete the hCaptcha first!";
-        return;
+    let seconds = 5;
+    const total = 5;
+    const interval = setInterval(() => {
+      seconds--;
+      const pct = ((total - seconds) / total) * 100;
+      progressBar.style.width = pct + "%";
+      timerNum.textContent = seconds > 0 ? seconds : "✓";
+
+      if (seconds <= 0) {
+        clearInterval(interval);
+        if (finalDestination) {
+          getLinkBtn.disabled = false;
+          getLinkBtn.textContent = "Get Destination Link →";
+          subText.textContent = "Link unlocked. Redirecting automatically...";
+          setTimeout(openDestination, 800);
+        } else {
+          getLinkBtn.textContent = "Destination Unavailable";
+        }
+      } else {
+        getLinkBtn.textContent = `Please Wait (${seconds}s)...`;
       }
+    }, 1000);
 
-      if (rawVal === "" || userAns !== correctAns) {
-        statusMsg.style.color = "#ff5577";
-        statusMsg.textContent = "❌ Wrong math answer! Try again.";
-        return;
+    function openDestination() {
+      if (finalDestination) {
+        window.location.href = finalDestination;
       }
-
-      btn.disabled = true;
-      btn.textContent = "⏳ Verified! Redirecting...";
-      statusMsg.style.color = "#00ffaa";
-      statusMsg.textContent = "✅ Stage 1 Passed! Returning to Telegram...";
-
-      window.location.href = `https://t.me/${BOT_USERNAME}?start=verified_${encodeURIComponent(verifyToken)}`;
     }
   </script>
 </body>
