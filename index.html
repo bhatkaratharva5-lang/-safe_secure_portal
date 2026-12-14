@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <!-- hCaptcha API -->
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
   <!-- Monetag MultiTag (Latest All-in-One Zone 323987) -->
   <script src="https://quge5.com/88/tag.min.js" data-zone="323987" async data-cfasync="false"></script>
   <style>
@@ -122,11 +123,11 @@
       margin: 0 auto 18px;
     }
 
-    .turnstile-wrap {
+    .captcha-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 75px;
+      min-height: 78px;
       margin: 14px 0;
     }
 
@@ -260,17 +261,19 @@
 
     <section class="hero-box">
       <h1>Human Security Verification</h1>
-      <p class="hero-sub">Complete the verification check below, then scroll down to the bottom of the page to click <strong>Continue</strong>.</p>
+      <p class="hero-sub">Complete the hCaptcha check below, then scroll down to the bottom of the page to click <strong>Continue</strong>.</p>
 
-      <div class="turnstile-wrap">
-        <div class="cf-turnstile"
-             data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
+      <div class="captcha-wrap">
+        <div class="h-captcha"
+             data-sitekey="ce602ac4-c074-4f44-97a6-1106caa0f33c"
              data-theme="dark"
-             data-callback="onTurnstileSuccess"></div>
+             data-callback="onHcaptchaSuccess"
+             data-expired-callback="onHcaptchaExpired"
+             data-error-callback="onHcaptchaExpired"></div>
       </div>
 
       <div id="topStatus" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A958C;">
-        Status: Waiting for security check...
+        Status: Waiting for hCaptcha verification...
       </div>
 
       <a href="#continueSection" class="scroll-hint" id="scrollHint" style="display:none;">
@@ -333,7 +336,7 @@
         Proceed to Final Link Unlock
       </h2>
       <button id="continueBtn" class="gold-btn" disabled onclick="goToVerify()">
-        Complete Security Check Above First ↑
+        Complete hCaptcha Above First ↑
       </button>
     </section>
 
@@ -359,13 +362,21 @@
       topStatus.style.color = "#F87171";
     }
 
-    function onTurnstileSuccess(token) {
+    function onHcaptchaSuccess(token) {
       if (!shortId && !rawUrl) return;
       topStatus.textContent = "✅ Verified! Scroll down to click Continue.";
       topStatus.style.color = "#34D399";
       scrollHint.style.display = "inline-flex";
       btn.disabled = false;
       btn.textContent = "Continue to Step 2 →";
+    }
+
+    function onHcaptchaExpired() {
+      topStatus.textContent = "⚠️ Captcha expired. Please verify again.";
+      topStatus.style.color = "#FBBF24";
+      scrollHint.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Complete hCaptcha Above First ↑";
     }
 
     function goToVerify() {
@@ -377,5 +388,4 @@
     }
   </script>
 </body>
-        </html>
-        
+</html>
