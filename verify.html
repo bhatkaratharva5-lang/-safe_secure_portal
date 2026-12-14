@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Cloudflare Turnstile API -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <!-- Monetag MultiTag (Latest All-in-One Zone 323987) -->
   <script src="https://quge5.com/88/tag.min.js" data-zone="323987" async data-cfasync="false"></script>
   <style>
@@ -144,11 +146,19 @@
       transition: width 0.3s linear;
     }
 
+    .turnstile-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 74px;
+      margin: 14px 0 8px;
+    }
+
     .scroll-hint {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       color: #09090B;
@@ -250,14 +260,26 @@
     </div>
 
     <section class="timer-box">
-      <h1 id="pageTitle">Generating Your Secure Link</h1>
+      <h1 id="pageTitle">Final Bot Verification</h1>
       <p id="subText" style="font-size:13.5px; color:var(--muted);">
-        Please wait 8 seconds, then scroll down to the bottom and click <strong>Get Link</strong>.
+        Wait 8 seconds and complete the Cloudflare Turnstile check below, then scroll down to click <strong>Get Link</strong>.
       </p>
 
       <div class="chrono" id="timerNum">8</div>
       <div class="track">
         <div class="track-fill" id="progressBar"></div>
+      </div>
+
+      <div class="turnstile-wrap">
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"
+             data-theme="dark"
+             data-callback="onTurnstileSuccess"
+             data-expired-callback="onTurnstileExpired"></div>
+      </div>
+
+      <div id="turnstileStatus" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A958C;">
+        Turnstile: Checking browser...
       </div>
 
       <a href="#getLinkSection" class="scroll-hint" id="scrollHint" style="display:none;">
@@ -272,7 +294,7 @@
     <article class="article-card">
       <h2>Cloud Storage & Direct Bot Delivery</h2>
       <p>
-        Once your session timer finishes, clicking the <strong>Get Link</strong> button below will route your browser directly to the verified Telegram file bot or cloud mirror without storing any personal browsing logs.
+        Once your session timer finishes and Turnstile check passes, clicking the <strong>Get Link</strong> button below will route your browser directly to the verified Telegram file bot or cloud mirror without storing any personal browsing logs.
       </p>
       <p>
         If Telegram does not launch automatically on your mobile browser, tap the open prompt or copy the destination URL from your browser address bar.
@@ -296,7 +318,7 @@
 
     <section class="bottom-gate" id="getLinkSection">
       <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--emerald); margin-bottom:8px;">
-        VERIFICATION COMPLETE
+        DUAL GATE VERIFICATION
       </div>
       <h2 style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold-light); margin-bottom:14px;">
         Your Destination Link Is Unlocked
@@ -320,12 +342,16 @@
     const shortId = params.get('id');
     const rawUrl = params.get('url');
     let finalDestination = rawUrl || "";
+    let timerDone = false;
+    let turnstileDone = false;
+    let seconds = 8;
 
     const timerNum = document.getElementById('timerNum');
     const progressBar = document.getElementById('progressBar');
     const getLinkBtn = document.getElementById('getLinkBtn');
     const pageTitle = document.getElementById('pageTitle');
     const subText = document.getElementById('subText');
+    const turnstileStatus = document.getElementById('turnstileStatus');
     const scrollHint = document.getElementById('scrollHint');
 
     async function resolveShortLink() {
@@ -347,7 +373,44 @@
 
     resolveShortLink();
 
-    let seconds = 8;
+    function updateUnlockState() {
+      if (!timerDone) {
+        getLinkBtn.disabled = true;
+        getLinkBtn.textContent = `Please Wait (${seconds}s)...`;
+        return;
+      }
+      if (!turnstileDone) {
+        getLinkBtn.disabled = true;
+        getLinkBtn.textContent = "Complete Turnstile Check Above ↑";
+        return;
+      }
+      if (!finalDestination) {
+        getLinkBtn.disabled = true;
+        getLinkBtn.textContent = "Destination Unavailable";
+        return;
+      }
+
+      getLinkBtn.disabled = false;
+      getLinkBtn.textContent = "Get Link Now →";
+      subText.textContent = "All checks passed! Scroll down to the bottom and click Get Link.";
+      scrollHint.style.display = "inline-flex";
+    }
+
+    function onTurnstileSuccess(token) {
+      turnstileDone = true;
+      turnstileStatus.textContent = "✅ Turnstile Passed!";
+      turnstileStatus.style.color = "#34D399";
+      updateUnlockState();
+    }
+
+    function onTurnstileExpired() {
+      turnstileDone = false;
+      turnstileStatus.textContent = "⚠️ Turnstile expired. Please verify again.";
+      turnstileStatus.style.color = "#FBBF24";
+      scrollHint.style.display = "none";
+      updateUnlockState();
+    }
+
     const total = 8;
     const interval = setInterval(() => {
       seconds--;
@@ -357,25 +420,17 @@
 
       if (seconds <= 0) {
         clearInterval(interval);
-        if (finalDestination) {
-          getLinkBtn.disabled = false;
-          getLinkBtn.textContent = "Get Link Now →";
-          subText.textContent = "Link unlocked! Scroll down to the bottom and click Get Link.";
-          scrollHint.style.display = "inline-flex";
-        } else {
-          getLinkBtn.textContent = "Destination Unavailable";
-        }
-      } else {
-        getLinkBtn.textContent = `Please Wait (${seconds}s)...`;
+        timerDone = true;
       }
+      updateUnlockState();
     }, 1000);
 
     function openDestination() {
-      if (finalDestination) {
+      if (finalDestination && timerDone && turnstileDone) {
         window.location.href = finalDestination;
       }
     }
   </script>
 </body>
-        </html>
-        
+  </html>
+  
