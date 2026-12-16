@@ -103,7 +103,7 @@
     </div>
     <div class="prog-wrap"><div class="prog-fill" id="upiBar"></div></div>
     <div class="prog-text">
-      <span>Min UPI Cashout: ₹50 (5,000 Coins)</span>
+      <span>Min UPI Cashout: ₹100 (10,000 Coins)</span>
       <span id="upiPct">0%</span>
     </div>
   </div>
@@ -114,7 +114,7 @@
     <div class="tab" onclick="openTab('upi', this)">🏦 UPI Cash</div>
   </div>
 
-  <!-- TAB 1: ADSGRAM INSTANT ADS -->
+  <!-- TAB 1: ADSGRAM -->
   <div id="ads" class="section active">
     <div class="card">
       <div class="card-head">
@@ -135,7 +135,7 @@
     </div>
   </div>
 
-  <!-- TAB 2: VPLINK & FUTURE CPA TASKS -->
+  <!-- TAB 2: VPLINK & PARTNER TASKS -->
   <div id="tasks" class="section">
     <div class="card">
       <div class="card-head">
@@ -156,15 +156,15 @@
     </div>
   </div>
 
-  <!-- TAB 3: SIRF UPI WITHDRAWAL -->
+  <!-- TAB 3: ₹100 UPI WITHDRAWAL -->
   <div id="upi" class="section">
     <div class="card">
       <div class="card-head">
-        <h3>🏦 ₹50 Direct UPI Cash</h3>
-        <span class="tag green">5,000 Coins</span>
+        <h3>🏦 ₹100 Direct UPI Cash</h3>
+        <span class="tag green">10,000 Coins</span>
       </div>
-      <p>Apne PhonePe, GPay, Paytm ya kisi bhi Bank UPI ID par seedha ₹50 receive karein.</p>
-      <button class="btn green" id="upiBtn" onclick="requestUpiRedeem()">Withdraw ₹50 via UPI</button>
+      <p>Apne PhonePe, GPay, Paytm ya kisi bhi Bank UPI ID par seedha ₹100 receive karein.</p>
+      <button class="btn green" id="upiBtn" onclick="requestUpiRedeem()">Withdraw ₹100 via UPI</button>
     </div>
 
     <div class="card">
@@ -194,7 +194,7 @@
     document.getElementById("adsLeftText").textContent = adsLeft;
     document.getElementById("vpLeftText").textContent = vpLeft;
 
-    const pct = Math.min(100, Math.floor((coins / 5000) * 100));
+    const pct = Math.min(100, Math.floor((coins / 10000) * 100));
     document.getElementById("upiBar").style.width = pct + "%";
     document.getElementById("upiPct").textContent = pct + "%";
 
@@ -208,7 +208,7 @@
     if (vpLeft <= 0) {
       document.getElementById("vpBtn").disabled = true;
     }
-    if (coins < 5000) {
+    if (coins < 10000) {
       document.getElementById("upiBtn").disabled = true;
     }
 
@@ -246,7 +246,6 @@
     }
 
     function triggerBotAction(action) {
-      // Reply Keyboard web_app button se khulne par tg.sendData real-time bot ko bhejta hai
       if (tg && tg.initData && tg.initData.length > 0) {
         tg.sendData(action);
       } else {
@@ -255,12 +254,11 @@
     }
 
     function requestUpiRedeem() {
-      if (coins < 5000) {
-        return showToast(`❌ Need 5,000 Coins for ₹50 UPI (You have ${coins})`);
+      if (coins < 10000) {
+        return showToast(`❌ Need 10,000 Coins for ₹100 UPI (You have ${coins})`);
       }
-      triggerBotAction("redeem_upi_50");
+      triggerBotAction("redeem_upi_100");
     }
   </script>
 </body>
 </html>
-  
