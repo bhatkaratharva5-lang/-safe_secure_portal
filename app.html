@@ -2,73 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PrimeX Earn App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background: #030308; color: #fff; min-height: 100vh; padding: 16px;
+      background: #06070B; color: #fff; min-height: 100vh; padding: 14px 14px 70px;
       max-width: 460px; margin: 0 auto; position: relative; overflow-x: hidden;
     }
-    .glow {
-      position: fixed; width: 280px; height: 280px; border-radius: 50%;
-      filter: blur(80px); opacity: 0.45; z-index: -1; pointer-events: none;
-    }
-    .g1 { background: #00f3ff; top: -60px; left: -60px; }
-    .g2 { background: #ff007f; bottom: -60px; right: -60px; }
+    .glow { position: fixed; width: 280px; height: 280px; border-radius: 50%; filter: blur(85px); opacity: 0.35; z-index: -1; pointer-events: none; }
+    .g1 { background: #F5B041; top: -60px; left: -60px; }
+    .g2 { background: #00F3FF; bottom: -60px; right: -60px; }
 
-    .wallet {
-      background: rgba(14, 14, 24, 0.9); border: 1px solid rgba(0, 243, 255, 0.3);
-      border-radius: 20px; padding: 20px; display: flex; justify-content: space-between;
-      align-items: center; margin-bottom: 16px; box-shadow: 0 0 25px rgba(0, 243, 255, 0.12);
-    }
-    .w-label { font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; }
-    .w-coins {
-      font-size: 2rem; font-weight: 800; margin-top: 4px;
-      background: linear-gradient(90deg, #00f3ff, #00ffaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .w-sub { font-size: 0.75rem; color: #00ffaa; margin-top: 2px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .user-pill {
       background: rgba(0, 243, 255, 0.12); border: 1px solid rgba(0, 243, 255, 0.35);
-      color: #00f3ff; padding: 6px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      color: #00f3ff; padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+    }
+    .streak-pill {
+      background: rgba(245, 176, 65, 0.15); border: 1px solid rgba(245, 176, 65, 0.45);
+      color: #F5B041; padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
     }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .tab {
-      background: rgba(14, 14, 24, 0.85); border: 1px solid #1e1e30; color: #94a3b8;
-      padding: 12px; border-radius: 12px; font-weight: 700; text-align: center; cursor: pointer;
+    .wallet {
+      background: linear-gradient(145deg, rgba(18, 20, 32, 0.95), rgba(10, 11, 18, 0.95));
+      border: 1px solid rgba(245, 176, 65, 0.38); border-radius: 20px; padding: 18px;
+      margin-bottom: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
     }
-    .tab.active { border-color: #00f3ff; color: #fff; background: rgba(0, 243, 255, 0.14); }
+    .w-top { display: flex; justify-content: space-between; align-items: center; }
+    .w-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; }
+    .w-coins {
+      font-size: 2rem; font-weight: 900; margin-top: 2px;
+      background: linear-gradient(90deg, #F5B041, #FDE047); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .w-inr {
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34D399; padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
+    }
+    .prog-wrap { background: #0B0D14; height: 8px; border-radius: 99px; overflow: hidden; margin-top: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #F5B041, #00f3ff); width: 0%; transition: width 0.4s; }
+    .prog-text { display: flex; justify-content: space-between; font-size: 0.72rem; color: #94a3b8; margin-top: 5px; }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .tab {
+      background: rgba(14, 16, 26, 0.9); border: 1px solid #1e2235; color: #94a3b8;
+      padding: 10px 6px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; text-align: center; cursor: pointer;
+    }
+    .tab.active { border-color: #F5B041; color: #fff; background: rgba(245, 176, 65, 0.15); }
 
     .card {
-      background: rgba(14, 14, 24, 0.9); border: 1px solid #1e1e32;
-      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      background: rgba(14, 16, 26, 0.92); border: 1px solid #1f2438;
+      border-radius: 16px; padding: 15px; margin-bottom: 11px;
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .card h3 { font-size: 1rem; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card h3 { font-size: 0.96rem; }
     .tag {
-      background: rgba(0, 255, 170, 0.14); color: #00ffaa; padding: 4px 10px;
-      border-radius: 8px; font-size: 0.8rem; font-weight: 800;
+      background: rgba(245, 176, 65, 0.15); color: #F5B041; padding: 3px 9px;
+      border-radius: 8px; font-size: 0.76rem; font-weight: 800;
     }
-    .card p { color: #a1a1aa; font-size: 0.85rem; line-height: 1.45; margin-bottom: 14px; }
+    .tag.cyan { background: rgba(0, 243, 255, 0.14); color: #00f3ff; }
+    .tag.green { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .card p { color: #a1a1aa; font-size: 0.82rem; line-height: 1.4; margin-bottom: 12px; }
 
     .btn {
-      width: 100%; padding: 13px; border: none; border-radius: 12px; font-weight: 800;
-      font-size: 0.95rem; cursor: pointer; color: #000;
-      background: linear-gradient(90deg, #00f3ff, #00ffaa);
+      width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 800;
+      font-size: 0.9rem; cursor: pointer; color: #05060A;
+      background: linear-gradient(90deg, #F5B041, #FDE047);
     }
-    .btn-outline {
-      background: transparent; border: 1px solid #00f3ff; color: #00f3ff; margin-bottom: 8px;
-      display: block; text-align: center; text-decoration: none;
-    }
+    .btn.cyan { background: linear-gradient(90deg, #00f3ff, #00ffaa); }
+    .btn.green { background: linear-gradient(90deg, #10B981, #34D399); color: #04130D; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .section { display: none; }
     .section.active { display: block; }
     .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: #111827; border: 1px solid #00f3ff; color: #fff; padding: 10px 18px;
-      border-radius: 99px; font-size: 0.85rem; display: none; z-index: 99; max-width: 90%; text-align: center;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #111827; border: 1px solid #F5B041; color: #fff; padding: 10px 16px;
+      border-radius: 99px; font-size: 0.82rem; display: none; z-index: 99; max-width: 92%; text-align: center;
     }
   </style>
 </head>
@@ -76,91 +88,135 @@
   <div class="glow g1"></div>
   <div class="glow g2"></div>
 
-  <div class="wallet">
-    <div>
-      <div class="w-label">Total Wallet</div>
-      <div class="w-coins"><span id="coinCount">0</span> Coins</div>
-      <div class="w-sub">100 Coins = ₹1.00 Value</div>
-    </div>
+  <div class="topbar">
     <div class="user-pill" id="userName">PrimeX User</div>
+    <div class="streak-pill" id="streakBadge">🔥 Day 0 Streak</div>
+  </div>
+
+  <div class="wallet">
+    <div class="w-top">
+      <div>
+        <div class="w-label">Total Wallet Balance</div>
+        <div class="w-coins"><span id="coinCount">0</span> Coins</div>
+      </div>
+      <div class="w-inr">≈ ₹<span id="inrVal">0.00</span></div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="upiBar"></div></div>
+    <div class="prog-text">
+      <span>Min UPI Cashout: ₹50 (5,000 Coins)</span>
+      <span id="upiPct">0%</span>
+    </div>
   </div>
 
   <div class="tabs">
-    <div class="tab active" onclick="openTab('earn', this)">⚡ Earn Tasks</div>
-    <div class="tab" onclick="openTab('redeem', this)">🎁 Vouchers</div>
+    <div class="tab active" onclick="openTab('ads', this)">🎬 AdsGram</div>
+    <div class="tab" onclick="openTab('tasks', this)">🚀 Tasks</div>
+    <div class="tab" onclick="openTab('upi', this)">🏦 UPI Cash</div>
   </div>
 
-  <div id="earn" class="section active">
+  <!-- TAB 1: ADSGRAM INSTANT ADS -->
+  <div id="ads" class="section active">
     <div class="card">
       <div class="card-head">
-        <h3>1. Daily VPLink Task</h3>
-        <span class="tag">+15 Coins</span>
+        <h3>🎬 Watch Video Ad</h3>
+        <span class="tag">+8 Coins</span>
       </div>
-      <p>VPLink complete karo → Security Portal par Turnstile verify karo → +15 Coins automatic wallet mein add honge!</p>
-      <button class="btn" onclick="triggerBotAction('start_vplink')">🚀 Start VPLink Task</button>
+      <p>Full video ad dekhein — complete hote hi +8 Coins real-time wallet mein credit honge (<span id="adsLeftText">15</span> ads left today).</p>
+      <button class="btn" id="vidBtn" onclick="playAdsgram('video')">▶ Watch Video (+8 Coins)</button>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h3>2. Official Bot Chat</h3>
-        <span class="tag">Live</span>
+        <h3>🖼️ View Sponsor Ad</h3>
+        <span class="tag cyan">+4 Coins</span>
       </div>
-      <p>Apna latest balance aur history bot chat mein check karein.</p>
-      <a class="btn btn-outline" href="https://t.me/PrimeXEarnXBot" target="_blank">Open @PrimeXEarnXBot</a>
+      <p>Quick sponsor ad view karein — 5 second baad +4 Coins turant add honge (2 ads = Daily Streak unlock!).</p>
+      <button class="btn cyan" id="viewBtn" onclick="playAdsgram('view')">👁️ View Ad (+4 Coins)</button>
     </div>
   </div>
 
-  <div id="redeem" class="section">
+  <!-- TAB 2: VPLINK & FUTURE CPA TASKS -->
+  <div id="tasks" class="section">
     <div class="card">
       <div class="card-head">
-        <h3>🛒 ₹10 Amazon Gift Card</h3>
-        <span class="tag">1,000 Coins</span>
+        <h3>🔗 Daily VPLink Task</h3>
+        <span class="tag cyan">+15 Coins</span>
       </div>
-      <p>Instant Amazon.in voucher code delivered to your Email.</p>
-      <button class="btn" onclick="requestRedeem(1000)">Redeem 1,000 Coins</button>
+      <p>VPLink + SafeSecure Portal complete karo (<span id="vpLeftText">3</span>/3 left today). Isse Daily Streak bhi unlock hoti hai!</p>
+      <button class="btn cyan" id="vpBtn" onclick="triggerBotAction('start_vplink')">🚀 Start VPLink (+15 Coins)</button>
+    </div>
+
+    <div class="card" style="opacity:0.7;">
+      <div class="card-head">
+        <h3>📲 Partner App Offers</h3>
+        <span class="tag green">+1,500 Coins</span>
+      </div>
+      <p>High-paying Indian app install & registration tasks (₹15–₹20 per task) jald hi live honge.</p>
+      <button class="btn" disabled>Coming Soon</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: SIRF UPI WITHDRAWAL -->
+  <div id="upi" class="section">
+    <div class="card">
+      <div class="card-head">
+        <h3>🏦 ₹50 Direct UPI Cash</h3>
+        <span class="tag green">5,000 Coins</span>
+      </div>
+      <p>Apne PhonePe, GPay, Paytm ya kisi bhi Bank UPI ID par seedha ₹50 receive karein.</p>
+      <button class="btn green" id="upiBtn" onclick="requestUpiRedeem()">Withdraw ₹50 via UPI</button>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h3>📱 ₹29 Prepaid Recharge</h3>
-        <span class="tag">2,900 Coins</span>
+        <h3>🔥 Daily Streak Rules</h3>
+        <span class="tag">Loss-Proof</span>
       </div>
-      <p>Jio, Airtel, Vi, BSNL instant data/talktime recharge.</p>
-      <button class="btn" onclick="requestRedeem(2900)">Redeem 2,900 Coins</button>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h3>🛒 ₹50 Amazon Gift Card</h3>
-        <span class="tag">5,000 Coins</span>
-      </div>
-      <p>Instant Amazon.in voucher code delivered to your Email.</p>
-      <button class="btn" onclick="requestRedeem(5000)">Redeem 5,000 Coins</button>
+      <p>Roz kam se kam 1 VPLink task ya 2 AdsGram ads dekhne par streak badhegi:<br>• Day 1–2: +2 Coins • Day 3–6: +5 Coins • Day 7+: +10 Coins</p>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const tg = window.Telegram?.WebApp;
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentCoins = Number(urlParams.get("coins") || 0);
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
 
-    document.getElementById("coinCount").textContent = currentCoins;
+    const p = new URLSearchParams(window.location.search);
+    const coins = Number(p.get("coins") || 0);
+    const adsLeft = Number(p.get("ads_left") || 15);
+    const vpLeft = Number(p.get("vp_left") || 3);
+    const streak = Number(p.get("streak") || 0);
 
-    if (tg) {
-      tg.expand();
-      const u = tg.initDataUnsafe?.user;
-      if (u && u.first_name) {
-        document.getElementById("userName").textContent = u.first_name;
-      }
+    document.getElementById("coinCount").textContent = coins;
+    document.getElementById("inrVal").textContent = (coins / 100).toFixed(2);
+    document.getElementById("streakBadge").textContent = `🔥 Day ${streak} Streak`;
+    document.getElementById("adsLeftText").textContent = adsLeft;
+    document.getElementById("vpLeftText").textContent = vpLeft;
+
+    const pct = Math.min(100, Math.floor((coins / 5000) * 100));
+    document.getElementById("upiBar").style.width = pct + "%";
+    document.getElementById("upiPct").textContent = pct + "%";
+
+    if (tg && tg.initDataUnsafe?.user?.first_name) {
+      document.getElementById("userName").textContent = tg.initDataUnsafe.user.first_name;
+    }
+    if (adsLeft <= 0) {
+      document.getElementById("vidBtn").disabled = true;
+      document.getElementById("viewBtn").disabled = true;
+    }
+    if (vpLeft <= 0) {
+      document.getElementById("vpBtn").disabled = true;
+    }
+    if (coins < 5000) {
+      document.getElementById("upiBtn").disabled = true;
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 3000);
+      setTimeout(() => t.style.display = "none", 3200);
     }
 
     function openTab(name, el) {
@@ -170,21 +226,41 @@
       el.classList.add("active");
     }
 
+    // ⚠️ APNA ADSGRAM BLOCK ID YAHAN PASTE KARNA:
+    const ADSGRAM_VIDEO_BLOCK = "YOUR_VIDEO_BLOCK_ID";
+    const ADSGRAM_VIEW_BLOCK = "YOUR_VIEW_BLOCK_ID";
+
+    function playAdsgram(mode) {
+      if (adsLeft <= 0) return showToast("⚠️ Aaj ke 15/15 ads poore ho gaye!");
+      if (!window.Adsgram) return showToast("⚠️ AdsGram load nahi hua, refresh karo.");
+
+      const blockId = (mode === "video") ? ADSGRAM_VIDEO_BLOCK : ADSGRAM_VIEW_BLOCK;
+      const AdController = window.Adsgram.init({ blockId: blockId });
+
+      AdController.show().then(() => {
+        const nonce = Date.now().toString(36);
+        triggerBotAction(`adsgram_${mode}|${nonce}`);
+      }).catch(() => {
+        showToast("❌ Ad skip ya fail hua! Poora ad dekhein.");
+      });
+    }
+
     function triggerBotAction(action) {
-      if (tg && tg.sendData) {
+      // Reply Keyboard web_app button se khulne par tg.sendData real-time bot ko bhejta hai
+      if (tg && tg.initData && tg.initData.length > 0) {
         tg.sendData(action);
       } else {
-        window.location.href = "https://t.me/PrimeXEarnXBot?start=task";
+        showToast("⚠️ Telegram Bot ke '🚀 Open Earn Mini App' button se open karein!");
       }
     }
 
-    function requestRedeem(cost) {
-      if (currentCoins < cost) {
-        return showToast(`❌ Need ${cost} Coins (You have ${currentCoins})`);
+    function requestUpiRedeem() {
+      if (coins < 5000) {
+        return showToast(`❌ Need 5,000 Coins for ₹50 UPI (You have ${coins})`);
       }
-      triggerBotAction("redeem_" + cost);
+      triggerBotAction("redeem_upi_50");
     }
   </script>
 </body>
-  </html>
+</html>
   
