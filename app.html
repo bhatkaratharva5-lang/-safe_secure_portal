@@ -109,16 +109,37 @@
   </div>
 
   <div class="tabs">
-    <div class="tab active" onclick="openTab('ads', this)">🎬 AdsGram</div>
-    <div class="tab" onclick="openTab('tasks', this)">🚀 Tasks</div>
+    <div class="tab active" onclick="openTab('tasks', this)">🚀 Tasks</div>
+    <div class="tab" onclick="openTab('ads', this)">⚡ Boosters</div>
     <div class="tab" onclick="openTab('upi', this)">🏦 UPI Cash</div>
   </div>
 
-  <!-- TAB 1: ADSGRAM -->
-  <div id="ads" class="section active">
+  <!-- TAB 1: DAILY TASKS & STREAK -->
+  <div id="tasks" class="section active">
     <div class="card">
       <div class="card-head">
-        <h3>🎬 Watch Video Ad</h3>
+        <h3>🔗 Daily VPLink Task</h3>
+        <span class="tag cyan">+15 Coins</span>
+      </div>
+      <p>VPLink + SafeSecure Portal complete karo (<span id="vpLeftText">3</span>/3 left today). Isse Daily Streak bhi unlock hoti hai!</p>
+      <button class="btn cyan" id="vpBtn" onclick="triggerBotAction('start_vplink')">🚀 Start VPLink (+15 Coins)</button>
+    </div>
+
+    <div class="card" style="opacity:0.75;">
+      <div class="card-head">
+        <h3>📲 Partner App Offers</h3>
+        <span class="tag green">+1,500 Coins</span>
+      </div>
+      <p>High-paying Indian app install & registration tasks (₹15–₹20 per task) jald hi live honge.</p>
+      <button class="btn" disabled>Coming Soon</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: ADSGRAM REWARD & INTERSTITIAL -->
+  <div id="ads" class="section">
+    <div class="card">
+      <div class="card-head">
+        <h3>🎬 Watch Rewarded Video</h3>
         <span class="tag">+8 Coins</span>
       </div>
       <p>Full video ad dekhein — complete hote hi +8 Coins real-time wallet mein credit honge (<span id="adsLeftText">15</span> ads left today).</p>
@@ -130,29 +151,8 @@
         <h3>🖼️ View Sponsor Ad</h3>
         <span class="tag cyan">+4 Coins</span>
       </div>
-      <p>Quick sponsor ad view karein — 5 second baad +4 Coins turant add honge (2 ads = Daily Streak unlock!).</p>
+      <p>Quick sponsor ad view karein — complete hote hi +4 Coins turant add honge (2 ads = Daily Streak unlock!).</p>
       <button class="btn cyan" id="viewBtn" onclick="playAdsgram('view')">👁️ View Ad (+4 Coins)</button>
-    </div>
-  </div>
-
-  <!-- TAB 2: VPLINK & PARTNER TASKS -->
-  <div id="tasks" class="section">
-    <div class="card">
-      <div class="card-head">
-        <h3>🔗 Daily VPLink Task</h3>
-        <span class="tag cyan">+15 Coins</span>
-      </div>
-      <p>VPLink + SafeSecure Portal complete karo (<span id="vpLeftText">3</span>/3 left today). Isse Daily Streak bhi unlock hoti hai!</p>
-      <button class="btn cyan" id="vpBtn" onclick="triggerBotAction('start_vplink')">🚀 Start VPLink (+15 Coins)</button>
-    </div>
-
-    <div class="card" style="opacity:0.7;">
-      <div class="card-head">
-        <h3>📲 Partner App Offers</h3>
-        <span class="tag green">+1,500 Coins</span>
-      </div>
-      <p>High-paying Indian app install & registration tasks (₹15–₹20 per task) jald hi live honge.</p>
-      <button class="btn" disabled>Coming Soon</button>
     </div>
   </div>
 
@@ -226,9 +226,9 @@
       el.classList.add("active");
     }
 
-    // ⚠️ APNA ADSGRAM BLOCK ID YAHAN PASTE KARNA:
-    const ADSGRAM_VIDEO_BLOCK = "YOUR_VIDEO_BLOCK_ID";
-    const ADSGRAM_VIEW_BLOCK = "YOUR_VIEW_BLOCK_ID";
+    // ✅ TERE EXACT ADSGRAM BLOCK IDs PRE-FILLED:
+    const ADSGRAM_VIDEO_BLOCK = "65917";
+    const ADSGRAM_VIEW_BLOCK = "int-65915";
 
     function playAdsgram(mode) {
       if (adsLeft <= 0) return showToast("⚠️ Aaj ke 15/15 ads poore ho gaye!");
@@ -249,7 +249,7 @@
       if (tg && tg.initData && tg.initData.length > 0) {
         tg.sendData(action);
       } else {
-        showToast("⚠️ Telegram Bot ke '🚀 Open Earn Mini App' button se open karein!");
+        window.location.href = "https://t.me/PrimeXEarnXBot?start=task";
       }
     }
 
