@@ -7,94 +7,66 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Cloudflare Turnstile API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <!-- Monetag MultiTag (Zone 323987) -->
   <script src="https://quge5.com/88/tag.min.js" data-zone="323987" async data-cfasync="false"></script>
   <style>
     :root {
-      --bg: #09090B;
-      --card: #141419;
-      --gold: #D4AF37;
-      --gold-light: #F3E5AB;
-      --gold-dim: rgba(212, 175, 55, 0.24);
-      --text: #FAF8F5;
-      --muted: #9A958C;
-      --emerald: #34D399;
+      --bg: #09090B; --card: #141419; --gold: #D4AF37; --gold-light: #F3E5AB;
+      --gold-dim: rgba(212, 175, 55, 0.24); --text: #FAF8F5; --muted: #9A958C; --emerald: #34D399;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       background-color: var(--bg);
       background-image: radial-gradient(ellipse 85% 40% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 65%);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
+      color: var(--text); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65; overflow-x: hidden;
     }
-
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(9, 9, 11, 0.92);
-      border-bottom: 1px solid var(--gold-dim);
-      padding: 13px 18px;
-      display: flex; align-items: center; justify-content: space-between;
-      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 40; background: rgba(9, 9, 11, 0.92);
+      border-bottom: 1px solid var(--gold-dim); padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(12px);
     }
-
     .brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 700; color: var(--gold-light); }
     .step-badge {
       font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--emerald);
       background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
       padding: 4px 10px; border-radius: 999px;
     }
-
     .page-wrap { max-width: 680px; margin: 0 auto; padding: 18px 16px 40px; }
     .ad-slot {
-      width: 100%; min-height: 95px; margin: 18px 0;
-      background: rgba(20, 20, 25, 0.65); border: 1px dashed rgba(212, 175, 55, 0.25);
-      border-radius: 14px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 12px; text-align: center;
+      width: 100%; min-height: 95px; margin: 18px 0; background: rgba(20, 20, 25, 0.65);
+      border: 1px dashed rgba(212, 175, 55, 0.25); border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center;
     }
     .ad-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.15em; text-transform: uppercase; color: #6B6860; }
-
     .timer-box {
       background: linear-gradient(180deg, #17171D 0%, #101014 100%);
       border: 1px solid var(--gold-dim); border-radius: 20px; padding: 28px 20px;
       text-align: center; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
     }
-
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 700; margin-bottom: 8px;
       background: linear-gradient(135deg, #FFFFFF 15%, var(--gold-light) 65%, var(--gold) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
     .chrono {
       width: 76px; height: 76px; margin: 14px auto; border-radius: 50%; border: 2px solid var(--gold);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700;
-      color: var(--gold-light); box-shadow: 0 0 24px rgba(212, 175, 55, 0.2);
+      display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace;
+      font-size: 26px; font-weight: 700; color: var(--gold-light); box-shadow: 0 0 24px rgba(212, 175, 55, 0.2);
     }
-
     .track { width: 100%; max-width: 340px; height: 6px; margin: 0 auto 14px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
     .track-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #B58E22, #D4AF37, #F3E5AB); transition: width 0.3s linear; }
     .turnstile-wrap { display: flex; justify-content: center; align-items: center; min-height: 74px; margin: 14px 0 8px; }
-
     .scroll-hint {
       display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
       font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #09090B;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       padding: 8px 14px; border-radius: 10px; font-weight: 700; text-decoration: none;
     }
-
     .article-card { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; padding: 24px 20px; margin: 20px 0; }
     .article-card h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: var(--gold-light); margin-bottom: 10px; }
     .article-card p { font-size: 14px; color: #C7C2B8; margin-bottom: 12px; }
-
     .bottom-gate { background: linear-gradient(180deg, #18181F 0%, #101014 100%); border: 1px solid var(--gold); border-radius: 20px; padding: 26px 20px; text-align: center; margin-top: 24px; }
     .gold-btn {
       width: 100%; min-height: 50px; padding: 14px 22px; border: none; border-radius: 12px;
@@ -103,7 +75,6 @@
       color: #09090B; box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
     }
     .gold-btn:disabled { background: #1E1E24; color: #6B6860; box-shadow: none; cursor: not-allowed; }
-
     .promo-banner {
       margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       text-decoration: none; background: #121217; border: 1px solid rgba(212, 175, 55, 0.32);
@@ -119,7 +90,6 @@
   </style>
 </head>
 <body>
-
   <header class="topbar">
     <div class="brand">✦ SafeSecure Portal</div>
     <div class="step-badge">STEP 2 OF 2 • FINAL</div>
@@ -131,7 +101,7 @@
     <section class="timer-box">
       <h1 id="pageTitle">Final Bot Verification</h1>
       <p id="subText" style="font-size:13.5px; color:var(--muted);">
-        Wait 8 seconds and complete the Cloudflare Turnstile check below, then scroll down to click <strong>Get Link</strong>.
+        Wait 8 seconds and complete the Cloudflare Turnstile check below, then scroll down to click <strong>Verify & Unlock Bot</strong>.
       </p>
 
       <div class="chrono" id="timerNum">8</div>
@@ -159,16 +129,18 @@
     <article class="article-card">
       <h2>Cloud Storage & Direct Bot Delivery</h2>
       <p>
-        Once your session timer finishes and Turnstile check passes, clicking the <strong>Unlock & Continue</strong> button below will verify your session directly with the Telegram bot without storing personal browsing logs.
+        Once your session timer finishes and Turnstile check passes, clicking the <strong>Verify & Unlock Bot</strong> button below will route your browser directly back to the verified Telegram bot without storing any personal browsing logs.
       </p>
     </article>
+
+    <div class="ad-slot"><span class="ad-label">Advertisement • Recommended</span></div>
 
     <section class="bottom-gate" id="getLinkSection">
       <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--emerald); margin-bottom:8px;">
         DUAL GATE VERIFICATION
       </div>
       <h2 style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold-light); margin-bottom:14px;">
-        Your Verification Is Ready
+        Your Destination Link Is Unlocked
       </h2>
       <button id="getLinkBtn" class="gold-btn" disabled onclick="openDestination()">
         Please Wait (8s)...
@@ -185,9 +157,6 @@
   </main>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
-
     const params = new URLSearchParams(window.location.search);
     const shortId = params.get('id');
     const rawUrl = params.get('url') || params.get('redirect');
@@ -195,7 +164,6 @@
     const botUser = params.get('bot') || "PrimeXTaskPayBot";
 
     let finalDestination = rawUrl || "";
-    let turnstileToken = "";
     let timerDone = false;
     let turnstileDone = false;
     let seconds = 8;
@@ -219,13 +187,7 @@
         }
       } catch (e) {}
     }
-
     resolveShortLink();
-
-    function hasValidDestination() {
-      // Telegram WebApp with ?token= OR redirect/url OR fallback bot link
-      return Boolean((tg && tg.initData && botToken) || finalDestination || botToken);
-    }
 
     function updateUnlockState() {
       if (!timerDone) {
@@ -238,16 +200,14 @@
         getLinkBtn.textContent = "Complete Turnstile Check Above ↑";
         return;
       }
-
       getLinkBtn.disabled = false;
       getLinkBtn.textContent = botToken ? "Verify & Unlock Bot →" : "Get Link Now →";
       subText.textContent = "All checks passed! Scroll down to the bottom and click the gold button.";
       scrollHint.style.display = "inline-flex";
     }
 
-    function onTurnstileSuccess(token) {
+    function onTurnstileSuccess() {
       turnstileDone = true;
-      turnstileToken = token;
       turnstileStatus.textContent = "✅ Turnstile Passed!";
       turnstileStatus.style.color = "#34D399";
       updateUnlockState();
@@ -255,7 +215,6 @@
 
     function onTurnstileExpired() {
       turnstileDone = false;
-      turnstileToken = "";
       turnstileStatus.textContent = "⚠️ Turnstile expired. Please verify again.";
       turnstileStatus.style.color = "#FBBF24";
       scrollHint.style.display = "none";
@@ -265,10 +224,8 @@
     const total = 8;
     const interval = setInterval(() => {
       seconds--;
-      const pct = ((total - seconds) / total) * 100;
-      progressBar.style.width = pct + "%";
+      progressBar.style.width = (((total - seconds) / total) * 100) + "%";
       timerNum.textContent = seconds > 0 ? seconds : "✓";
-
       if (seconds <= 0) {
         clearInterval(interval);
         timerDone = true;
@@ -278,25 +235,11 @@
 
     function openDestination() {
       if (!timerDone || !turnstileDone) return;
-
-      // 1. Opened inside Telegram Mini App Keyboard Button -> sendData directly to bot!
-      if (tg && tg.initData && tg.initData.length > 0 && botToken) {
-        tg.sendData(`verified|${botToken}|${turnstileToken}`);
-        return;
-      }
-
-      // 2. Opened via ?redirect= or ?url= or ?id= -> Redirect there!
-      if (finalDestination) {
-        const sep = finalDestination.includes("?") ? "&" : "?";
-        window.location.href = botToken
-          ? `${finalDestination}${sep}token=${encodeURIComponent(botToken)}&cf=${encodeURIComponent(turnstileToken)}`
-          : finalDestination;
-        return;
-      }
-
-      // 3. Fallback if opened in external browser with ?token= -> Return to Telegram Bot!
-      window.location.href = `https://t.me/${botUser}?start=v_${encodeURIComponent(botToken)}`;
+      if (finalDestination) { window.location.href = finalDestination; return; }
+      if (botToken) { window.location.href = `https://t.me/${botUser}?start=v_${encodeURIComponent(botToken)}`; return; }
+      window.location.href = `https://t.me/${botUser}`;
     }
   </script>
 </body>
-</html>
+  </html>
+  
